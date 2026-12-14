@@ -51,7 +51,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
   `tests/renderer/` del juego.
   *Acepta:* partida completa (6 encuentros, 33 rondas) jugable con mouse y teclado (`C`/`P`, `Enter`/`Espacio`); cerrar a
   mitad de partida y reabrir ofrece `Continuar` en el punto exacto.
-- [ ] **B6 · Vista previa de ajustes.** Frontera: `src/renderer/components/SettingsPreview*` y su uso en
+- [x] **B6 · Vista previa de ajustes.** Frontera: `src/renderer/components/SettingsPreview*` y su uso en
   `SettingsScreen`.
   *Acepta:* alto contraste, tamaño de texto y fase `decide` se ven al instante en la vista previa.
 
