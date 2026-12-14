@@ -47,7 +47,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 ### Ola 4 — Juego y vista previa (paralelo)
 
-- [ ] **B5 · Pantalla GAME y sonido.** Frontera: `src/renderer/screens/GameScreen*`, `src/renderer/audio/`,
+- [x] **B5 · Pantalla GAME y sonido.** Frontera: `src/renderer/screens/GameScreen*`, `src/renderer/audio/`,
   `tests/renderer/` del juego.
   *Acepta:* partida completa (6 encuentros, 33 rondas) jugable con mouse y teclado (`C`/`P`, `Enter`/`Espacio`); cerrar a
   mitad de partida y reabrir ofrece `Continuar` en el punto exacto.
