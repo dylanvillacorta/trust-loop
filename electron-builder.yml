@@ -16,6 +16,7 @@ files:
   - "!electron/**"
 win:
   requestedExecutionLevel: asInvoker
+  icon: build/icon.ico
   target:
     - nsis
     - portable
