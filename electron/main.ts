@@ -1,10 +1,62 @@
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, ipcMain } from 'electron';
 import * as path from 'path';
+import { IPC_CHANNELS } from '../src/shared/ipcChannels';
+import {
+  sanitizeIpcError,
+  validateMatchRecord,
+  validateSettingsPatch,
+  validateUserId,
+  validateUserName,
+} from './ipcValidation';
+import { atomicStore } from './storage/atomicStore';
 
 let mainWindow: BrowserWindow | null = null;
+let ipcRegistered = false;
+
+function handleIpc<TArgs extends unknown[], TResult>(
+  channel: string,
+  handler: (...args: TArgs) => Promise<TResult> | TResult
+): void {
+  ipcMain.handle(channel, async (_event, ...args: unknown[]) => {
+    try {
+      return await handler(...(args as TArgs));
+    } catch (error) {
+      const sanitized = sanitizeIpcError(error);
+      if (sanitized.message !== (error instanceof Error ? error.message : '')) {
+        console.error(`[IPC ${channel}]`, error);
+      }
+      throw sanitized;
+    }
+  });
+}
 
 function registerIpcHandlers(): void {
-  // Punto de registro de handlers IPC (implementación en B2).
+  if (ipcRegistered) {
+    return;
+  }
+  ipcRegistered = true;
+
+  handleIpc(IPC_CHANNELS.GET_USERS, () => atomicStore.getUsers());
+  handleIpc(IPC_CHANNELS.GET_ACTIVE_USER, () => atomicStore.getActiveUser());
+  handleIpc(IPC_CHANNELS.SELECT_USER, (userId: unknown) =>
+    atomicStore.selectUser(validateUserId(userId))
+  );
+  handleIpc(IPC_CHANNELS.CREATE_USER, (name: unknown) =>
+    atomicStore.createUser(validateUserName(name))
+  );
+  handleIpc(IPC_CHANNELS.DELETE_USER, (userId: unknown) =>
+    atomicStore.deleteUser(validateUserId(userId))
+  );
+  handleIpc(IPC_CHANNELS.GET_SETTINGS, () => atomicStore.getSettings());
+  handleIpc(IPC_CHANNELS.UPDATE_SETTINGS, (patch: unknown) =>
+    atomicStore.updateSettings(validateSettingsPatch(patch))
+  );
+  handleIpc(IPC_CHANNELS.GET_MATCHES, () => atomicStore.getMatches());
+  handleIpc(IPC_CHANNELS.SAVE_CHECKPOINT, (match: unknown) =>
+    atomicStore.saveCheckpoint(validateMatchRecord(match))
+  );
+  handleIpc(IPC_CHANNELS.DISCARD_MATCH, () => atomicStore.discardMatch());
+  handleIpc(IPC_CHANNELS.GET_STORAGE_PATH, () => atomicStore.getBaseDir());
 }
 
 function createWindow(): void {
@@ -37,7 +89,8 @@ function createWindow(): void {
   });
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  await atomicStore.ensureInitialized();
   registerIpcHandlers();
   createWindow();
 
