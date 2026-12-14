@@ -54,6 +54,10 @@ function invokeSafe<T>(fn: (() => Promise<T>) | undefined): Promise<T> {
 }
 
 function generateSeed(): number {
+  const fixedSeed = (window as { __trustLoopFixedSeed?: unknown }).__trustLoopFixedSeed;
+  if (typeof fixedSeed === 'number' && Number.isFinite(fixedSeed)) {
+    return fixedSeed >>> 0;
+  }
   if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
     const arr = new Uint32Array(1);
     crypto.getRandomValues(arr);
@@ -393,7 +397,10 @@ export function useAppState(options: UseAppStateOptions = {}): AppState {
   const submitPre = useCallback(async (pre: SelfReport) => {
     const now = new Date().toISOString();
     const seed = generateSeed();
-    const match = createMatch(seed, pre, now);
+    const isCaptureMode =
+      typeof (window as { __trustLoopFixedSeed?: unknown }).__trustLoopFixedSeed === 'number';
+    const captureMatchId = isCaptureMode ? `match-${seed}-${Date.now()}` : undefined;
+    const match = createMatch(seed, pre, now, captureMatchId);
     const api = getApi();
     setErrorMessage(null);
     try {
