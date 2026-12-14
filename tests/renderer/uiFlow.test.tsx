@@ -310,16 +310,16 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
     });
     expect(document.documentElement.getAttribute('data-reduce-motion')).toBe('true');
 
-    // Ver guía de nuevo -> GUIDE -> Volver al menú regresa a SETTINGS
+    // Ver instrucciones -> GUIDE -> Volver al menú regresa a SETTINGS
     await act(async () => {
-      clickButtonByText(container, 'Ver guía de nuevo');
+      clickButtonByText(container, 'Ver instrucciones');
     });
-    expect(container.textContent).toContain('GUÍA RÁPIDA');
+    expect(container.textContent).toContain('INSTRUCCIONES');
 
     await act(async () => {
       clickButtonByText(container, 'Volver al menú');
     });
-    expect(container.textContent).toContain('AJUSTES');
+    expect(container.textContent).toContain('CONFIGURACIÓN');
   });
 
   it('atrapa el foco y cierra con Escape en ConfirmDialog', () => {
@@ -460,7 +460,7 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
         />,
       );
     });
-    expect(container.textContent).toContain('ASÍ FUE TU PARTIDA');
+    expect(container.textContent).toContain('RESULTADOS');
     expect(container.textContent).toContain('Puntaje individual');
     expect(container.textContent).toContain('Puntaje grupal');
     expect(container.textContent).toContain('Estilos identificados: 5 de 6');

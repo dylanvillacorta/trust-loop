@@ -826,7 +826,7 @@ describe('GameScreen y flujo completo de partida (jsdom)', () => {
     await act(async () => {
       clickButtonByText(container, 'Ver retroalimentación');
     });
-    expect(container.textContent).toContain('ASÍ FUE TU PARTIDA');
+    expect(container.textContent).toContain('RESULTADOS');
   });
 
   it('controla teclado estricto: C/P solo en decide, Enter/Espacio sin doble disparo con botón enfocado, guess exige selección y audio se actualiza al instante', async () => {

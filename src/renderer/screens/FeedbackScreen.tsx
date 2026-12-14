@@ -84,7 +84,7 @@ export function FeedbackScreen({
 
   return (
     <ScreenLayout
-      title="ASÍ FUE TU PARTIDA"
+      title="RESULTADOS"
       headerLeft={<BackButton onClick={onBackToMenu} />}
       bodyClassName="screen-body--feedback"
       footerCenter={
