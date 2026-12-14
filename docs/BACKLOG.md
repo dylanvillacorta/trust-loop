@@ -59,7 +59,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 - [ ] **B7 · Capturas programáticas** (`scripts/capture-screenshots*`, `docs/capturas/`).
   *Acepta:* `pnpm docs:screenshots` genera todas las pantallas y estados de la sección 13 sin tocar la carpeta real.
-- [ ] **B8 · Empaquetado** (`electron-builder.yml`, `build/`, `tests/packaging/`). Ícono de aplicación derivado del símbolo
+- [x] **B8 · Empaquetado** (`electron-builder.yml`, `build/`, `tests/packaging/`). Ícono de aplicación derivado del símbolo
   infinito oficial (`src/renderer/assets/logo/infinity.svg`).
   *Acepta:* `pnpm dist` genera instalador por usuario y portable con el ícono oficial, sin administrador y con la misma
   carpeta de datos.
