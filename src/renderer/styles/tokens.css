@@ -1,0 +1,115 @@
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('../assets/fonts/NunitoSans-Variable.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Unidad de escala proporcional respecto al lienzo base 16:9 (1280x720) */
+  --u: min(calc(100vw / 1280), calc(100vh / 720));
+  --font-scale: 1;
+
+  /* Tipografía oficial */
+  --font-sans: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', 'Nunito Sans', system-ui, sans-serif;
+
+  /* Paleta oficial — Fondos y superficies */
+  --navy: #192c52;
+  --bg: #f4f7ff;
+  --bg-alt: #f6f9ff;
+  --surface: #ffffff;
+  --surface-soft: #dfe6f6;
+  --surface-soft-2: #dde6fc;
+  --surface-soft-3: #e3eafa;
+  --surface-soft-4: #ecf1ff;
+  --surface-soft-5: #dfe8ff;
+
+  /* Texto */
+  --text: #192c52;
+  --text-secondary: #586782;
+  --text-inverse: #ffffff;
+
+  /* Acentos y acciones */
+  --primary: #365cf4;
+  --primary-hover: #2749d6;
+  --splash-bar: #8aa1ff;
+
+  --cooperate: #21cfb3;
+  --cooperate-dark: #087f73;
+  --protect: #7a5af8;
+
+  --danger: #ff5757;
+  --danger-strong: #ff3c3c;
+  --discard: #d7433d;
+
+  --logo-violet: #6b44d5;
+  --create-profile: #cb6ce6;
+  --salmon: #ff8a73;
+
+  /* Círculos del menú */
+  --menu-continue: #ffe88d;
+  --menu-continue-alt: #ffde59;
+  --menu-play: #8ae6d7;
+  --menu-records: #ff8a73;
+  --menu-settings: #caadff;
+
+  /* Tarjetas de Ver avance */
+  --records-amber: #ffbd59;
+  --records-orange: #ff751f;
+
+  /* Bordes */
+  --border-subtle: #d0daf0;
+  --border-strong: #192c52;
+  --focus-ring: #365cf4;
+}
+
+/* Alto contraste: colores derivados de la misma paleta con contraste AA o superior */
+:root[data-contrast='high'] {
+  --bg: #eef2fc;
+  --bg-alt: #e6ecfa;
+  --surface: #ffffff;
+  --surface-soft: #cdd8f2;
+  --surface-soft-2: #c4d1f0;
+  --surface-soft-3: #cbd6f2;
+  --surface-soft-4: #d7e0f7;
+  --surface-soft-5: #c8d5f5;
+
+  --text: #0d1830;
+  --text-secondary: #2d3c59;
+  --text-inverse: #ffffff;
+
+  --primary: #1d40d4;
+  --primary-hover: #1531a8;
+  --splash-bar: #365cf4;
+
+  --cooperate: #0b7a6b;
+  --cooperate-dark: #065c52;
+  --protect: #5535d4;
+
+  --danger: #b81d1d;
+  --danger-strong: #9e1414;
+  --discard: #a8201b;
+
+  --logo-violet: #4c28b0;
+  --create-profile: #8a2ba3;
+  --salmon: #b83d25;
+
+  --border-subtle: #6b7da3;
+  --border-strong: #0d1830;
+  --focus-ring: #0d1830;
+}
+
+/* Variante de texto grande */
+:root[data-text-size='large'] {
+  --font-scale: 1.15;
+}
