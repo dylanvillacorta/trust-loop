@@ -8,6 +8,7 @@ export interface ScreenLayoutProps {
   footerCenter?: React.ReactNode;
   footerRight?: React.ReactNode;
   hideFooter?: boolean;
+  bodyClassName?: string;
   children: React.ReactNode;
 }
 
@@ -19,6 +20,7 @@ export function ScreenLayout({
   footerCenter,
   footerRight,
   hideFooter = false,
+  bodyClassName = '',
   children,
 }: ScreenLayoutProps): React.ReactElement {
   return (
@@ -28,7 +30,9 @@ export function ScreenLayout({
         <h1 className="screen-header-title">{title}</h1>
         <div className="screen-header-right">{headerRight}</div>
       </header>
-      <main className="screen-body">{children}</main>
+      <main className={`screen-body${bodyClassName ? ` ${bodyClassName}` : ''}`}>
+        {children}
+      </main>
       {!hideFooter && (
         <footer className="screen-footer">
           <div className="screen-footer-left">{footerLeft}</div>

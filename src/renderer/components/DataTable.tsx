@@ -13,6 +13,7 @@ export interface DataTableProps<T> {
   onRowActivate?: (row: T) => void;
   rowAriaLabel?: (row: T) => string;
   emptyMessage?: string;
+  className?: string;
 }
 
 export function DataTable<T>({
@@ -22,10 +23,11 @@ export function DataTable<T>({
   onRowActivate,
   rowAriaLabel,
   emptyMessage = 'Sin registros disponibles.',
+  className = '',
 }: DataTableProps<T>): React.ReactElement {
   return (
-    <div className="data-table-wrap">
-      <table className="data-table">
+    <div className={`data-table-wrap${className ? ` ${className}-wrap` : ''}`}>
+      <table className={`data-table${className ? ` ${className}` : ''}`}>
         <thead>
           <tr>
             {columns.map((col) => (

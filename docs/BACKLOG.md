@@ -63,6 +63,6 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
   infinito oficial (`src/renderer/assets/logo/infinity.svg`).
   *Acepta:* `pnpm dist` genera instalador por usuario y portable con el ícono oficial, sin administrador y con la misma
   carpeta de datos.
-- [ ] **B9 · QA integral.** Recorrer los criterios de aceptación de la sección 14 sobre la app empaquetada en los tres
+- [x] **B9 · QA integral.** Recorrer los criterios de aceptación de la sección 14 sobre la app empaquetada en los tres
   escenarios de datos, compararla con `docs/diseno/` y corregir.
   *Acepta:* todos los criterios de la sección 14 cumplidos con evidencia.

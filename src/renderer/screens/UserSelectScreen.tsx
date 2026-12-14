@@ -49,6 +49,18 @@ function formatLastActive(iso: string): string {
   return `${dayMonth} · ${time}`;
 }
 
+function formatProfileMeta(user: UserProfile): string {
+  const count = user.matchCount;
+  if (count === 0) {
+    return 'Sin partidas aún';
+  }
+  const datePart = formatLastActive(user.lastActiveAt);
+  if (typeof count === 'number') {
+    return `${datePart} · ${count} ${count === 1 ? 'partida' : 'partidas'}`;
+  }
+  return datePart;
+}
+
 export function UserSelectScreen({
   users,
   activeUserId,
@@ -124,13 +136,14 @@ export function UserSelectScreen({
                     <div className="profile-item-info">
                       <span className="profile-item-name">{user.name}</span>
                       <span className="profile-item-meta">
-                        {formatLastActive(user.lastActiveAt)}
+                        {formatProfileMeta(user)}
                       </span>
                     </div>
                     <div className="profile-item-actions">
                       <Button
                         variant="secondary"
                         compact
+                        className="user-select-continue-btn"
                         onClick={() => void onSelectProfile(user.id)}
                       >
                         Continuar

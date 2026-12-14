@@ -79,8 +79,8 @@
   --card-yellow-bg: #fff4c4;
   --card-violet-bg: #ede4ff;
   --card-blue-bg: #dde6fc;
-  --card-alert-bg: #ff947d;
-  --card-alert-border: #ff3c3c;
+  --card-alert-bg: #c9382e;
+  --card-alert-border: #9e1414;
   --badge-text-inverse: #ffffff;
   --status-success: #087f73;
   --status-in-progress: #ff8a73;
@@ -128,8 +128,8 @@
   --card-yellow-bg: #ffe999;
   --card-violet-bg: #e1d4ff;
   --card-blue-bg: #cbd8fa;
-  --card-alert-bg: #ffd4cc;
-  --card-alert-border: #9e1414;
+  --card-alert-bg: #a8201b;
+  --card-alert-border: #0d1830;
   --badge-text-inverse: #ffffff;
   --status-success: #065c52;
   --status-in-progress: #b83d25;

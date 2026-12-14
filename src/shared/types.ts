@@ -77,6 +77,7 @@ export interface UserProfile {
   name: string;
   createdAt: string;
   lastActiveAt: string;
+  matchCount?: number;
 }
 
 export interface UsersData {

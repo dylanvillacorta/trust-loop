@@ -194,6 +194,14 @@ export function useAppState(options: UseAppStateOptions = {}): AppState {
   const navigateTo = useCallback((nextScreen: ScreenId) => {
     setErrorMessage(null);
     setScreen(nextScreen);
+    if (nextScreen === 'USER_SELECT') {
+      const api = getApi();
+      if (api) {
+        void invokeSafe(() => api.getUsers())
+          .then((data) => setUsersData(data))
+          .catch(() => {});
+      }
+    }
   }, []);
 
   const loadActiveProfileState = useCallback(async (user: UserProfile) => {
@@ -397,10 +405,7 @@ export function useAppState(options: UseAppStateOptions = {}): AppState {
   const submitPre = useCallback(async (pre: SelfReport) => {
     const now = new Date().toISOString();
     const seed = generateSeed();
-    const isCaptureMode =
-      typeof (window as { __trustLoopFixedSeed?: unknown }).__trustLoopFixedSeed === 'number';
-    const captureMatchId = isCaptureMode ? `match-${seed}-${Date.now()}` : undefined;
-    const match = createMatch(seed, pre, now, captureMatchId);
+    const match = createMatch(seed, pre, now);
     const api = getApi();
     setErrorMessage(null);
     try {

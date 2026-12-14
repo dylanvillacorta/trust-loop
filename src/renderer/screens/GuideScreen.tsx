@@ -76,6 +76,7 @@ export function GuideScreen({
         <>
           <Button
             variant="secondary"
+            className="guide-prev-btn"
             disabled={step === 1}
             onClick={() => setStep((prev) => (prev > 1 ? ((prev - 1) as 1 | 2 | 3) : prev))}
           >
