@@ -414,6 +414,12 @@ export function useAppState(options: UseAppStateOptions = {}): AppState {
 
   const saveGameCheckpoint = useCallback(async (updatedMatch: MatchRecord) => {
     setCurrentMatch(updatedMatch);
+    setMatches((prev) => {
+      const exists = prev.some((m) => m.id === updatedMatch.id);
+      return exists
+        ? prev.map((m) => (m.id === updatedMatch.id ? updatedMatch : m))
+        : [updatedMatch, ...prev];
+    });
     const api = getApi();
     if (!api) {
       return;

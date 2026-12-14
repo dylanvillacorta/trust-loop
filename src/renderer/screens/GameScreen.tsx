@@ -182,7 +182,7 @@ export function GameScreen({
   );
   const [selectedGuess, setSelectedGuess] = useState<GuessOption | null>(null);
 
-  const lastActionAtRef = useRef<number>(0);
+  const lastActionAtRef = useRef<number>(-Infinity);
   const guessOptionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const pauseBtnRef = useRef<HTMLButtonElement | null>(null);
   const onFinishEncountersRef = useRef(onFinishEncounters);
@@ -324,6 +324,9 @@ export function GameScreen({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (!localMatch || !encounter) {
+        return;
+      }
       if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) {
         return;
       }
@@ -503,6 +506,7 @@ export function GameScreen({
   if (phase === 'intro') {
     footerRight = (
       <Button
+        key="intro-start"
         variant="primary"
         kbdHint="Enter"
         onClick={handleStartEncounter}
@@ -514,6 +518,7 @@ export function GameScreen({
     const isLastRound = encounter.rounds.length >= encounter.roundsTotal;
     footerRight = (
       <Button
+        key="result-next"
         variant="primary"
         kbdHint="Enter"
         onClick={handleNextFromResult}
@@ -525,6 +530,7 @@ export function GameScreen({
     const isLastEncounter = encounter.index >= localMatch.encounters.length;
     footerRight = (
       <Button
+        key="guess-confirm"
         variant="primary"
         kbdHint="Enter"
         disabled={!selectedGuess}
