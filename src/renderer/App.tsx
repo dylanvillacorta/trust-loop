@@ -1,18 +1,123 @@
-import infinityLogo from './assets/logo/infinity.svg';
+import React from 'react';
+import { useAppState, type UseAppStateOptions } from './hooks/useAppState';
+import {
+  FeedbackScreen,
+  GameScreen,
+  GuideScreen,
+  MenuScreen,
+  PostScreen,
+  PreScreen,
+  RecordsScreen,
+  SettingsScreen,
+  SplashScreen,
+  UserSelectScreen,
+} from './screens';
 
-export function App(): JSX.Element {
+export interface AppProps {
+  stateOptions?: UseAppStateOptions;
+}
+
+export function App({ stateOptions }: AppProps = {}): React.ReactElement {
+  const state = useAppState(stateOptions);
+
+  const renderScreen = (): React.ReactElement => {
+    switch (state.screen) {
+      case 'SPLASH':
+        return <SplashScreen />;
+      case 'USER_SELECT':
+        return (
+          <UserSelectScreen
+            users={state.usersData.users}
+            activeUserId={state.activeUser?.id ?? state.usersData.activeUserId}
+            errorMessage={state.errorMessage}
+            onSelectProfile={state.selectProfile}
+            onCreateOrEnterProfile={state.createOrEnterProfile}
+            onDeleteProfile={state.deleteProfile}
+          />
+        );
+      case 'MENU':
+        return (
+          <MenuScreen
+            activeUser={state.activeUser}
+            resumeState={state.resumeState}
+            onChangeUser={() => state.navigateTo('USER_SELECT')}
+            onContinue={state.continueFromMenu}
+            onStartNew={state.startFromMenu}
+            onDiscardAndStart={state.discardMatchAndStart}
+            onNavigate={state.navigateTo}
+          />
+        );
+      case 'GUIDE':
+        return (
+          <GuideScreen
+            onBack={state.backFromGuide}
+            onFinish={state.finishGuide}
+          />
+        );
+      case 'SETTINGS':
+        return (
+          <SettingsScreen
+            settings={state.settings}
+            onUpdateSettings={state.updateSettings}
+            onOpenGuide={() => state.openGuide('SETTINGS')}
+            onBack={() => state.navigateTo('MENU')}
+          />
+        );
+      case 'RECORDS':
+        return (
+          <RecordsScreen
+            matches={state.matches}
+            onBack={() => state.navigateTo('MENU')}
+            onOpenFeedback={state.openFeedback}
+          />
+        );
+      case 'PRE':
+        return (
+          <PreScreen
+            onBack={() => state.navigateTo('MENU')}
+            onSubmit={state.submitPre}
+          />
+        );
+      case 'GAME':
+        return (
+          <GameScreen
+            match={state.currentMatch}
+            onExitToMenu={() => state.navigateTo('MENU')}
+            onSaveCheckpoint={state.saveGameCheckpoint}
+            onFinishEncounters={() => state.navigateTo('POST')}
+          />
+        );
+      case 'POST':
+        return <PostScreen onSubmit={state.submitPost} />;
+      case 'FEEDBACK':
+        if (!state.feedbackMatch) {
+          return (
+            <MenuScreen
+              activeUser={state.activeUser}
+              resumeState={state.resumeState}
+              onChangeUser={() => state.navigateTo('USER_SELECT')}
+              onContinue={state.continueFromMenu}
+              onStartNew={state.startFromMenu}
+              onDiscardAndStart={state.discardMatchAndStart}
+              onNavigate={state.navigateTo}
+            />
+          );
+        }
+        return (
+          <FeedbackScreen
+            match={state.feedbackMatch}
+            onBackToMenu={() => state.navigateTo('MENU')}
+            onPlayAgain={state.startFromMenu}
+          />
+        );
+      default:
+        return <SplashScreen />;
+    }
+  };
+
   return (
-    <main className="app-shell">
-      <div className="trustloop-logo" aria-label="TrustLoop">
-        <span>TrustL</span>
-        <img
-          src={infinityLogo}
-          alt=""
-          aria-hidden="true"
-          className="trustloop-logo-infinity"
-        />
-        <span>p</span>
-      </div>
-    </main>
+    <div className="app-viewport">
+      <div className="app-canvas">{renderScreen()}</div>
+    </div>
   );
 }

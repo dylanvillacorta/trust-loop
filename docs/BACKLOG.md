@@ -39,7 +39,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 ### Ola 3 — Interfaz base y navegación
 
-- [ ] **B4 · Interfaz base y navegación.** Frontera: `src/renderer/` salvo `GameScreen`, audio y la vista previa de
+- [x] **B4 · Interfaz base y navegación.** Frontera: `src/renderer/` salvo `GameScreen`, audio y la vista previa de
   ajustes. Componentes reutilizables, hook de estado sobre `window.trustLoopApi` y las pantallas `SPLASH`,
   `USER_SELECT`, `MENU`, `GUIDE`, `SETTINGS` (sin vista previa), `RECORDS`, `PRE`, `POST` y `FEEDBACK` según el diseño
   oficial.
