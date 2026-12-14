@@ -2,13 +2,19 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { USER_ID_PATTERN } from '../../electron/ipcValidation';
+import { isValidId, USER_ID_PATTERN, validateMatchRecord } from '../../electron/ipcValidation';
 import {
   AtomicStore,
   DEFAULT_USER_SETTINGS,
   resolveCanonicalStoragePath,
   StoreError,
 } from '../../electron/storage/atomicStore';
+import {
+  applyRound,
+  completeMatch,
+  createMatch,
+  recordGuess,
+} from '../../src/logic';
 import type { EncounterRecord, MatchRecord } from '../../src/shared/types';
 
 function makeValidEncounters(withRoundInFirst = false): EncounterRecord[] {
@@ -381,5 +387,48 @@ describe('AtomicStore — Persistencia, perfiles y partidas', () => {
     await expect(store.updateSettings({ highContrast: true })).rejects.toThrow(StoreError);
     await expect(store.saveCheckpoint(makeMatch())).rejects.toThrow(StoreError);
     await expect(store.discardMatch()).rejects.toThrow(StoreError);
+  });
+
+  it('integración createMatch -> validateMatchRecord -> AtomicStore en carpeta temporal persiste partida real', async () => {
+    const user = await store.createUser('Integración');
+    const startedAt = new Date().toISOString();
+    let match = createMatch(20261214, { mood: 3, stress: 2 }, startedAt);
+
+    expect(isValidId(match.id)).toBe(true);
+    expect(() => validateMatchRecord(match)).not.toThrow();
+
+    await store.saveCheckpoint(validateMatchRecord(match));
+
+    // Jugar todas las rondas y cerrar encuentros guardando checkpoints reales
+    for (const enc of match.encounters) {
+      for (let r = 1; r <= enc.roundsTotal; r++) {
+        match = applyRound(match, enc.index, r % 2 === 0 ? 'protect' : 'cooperate');
+        await store.saveCheckpoint(validateMatchRecord(match));
+      }
+      match = recordGuess(match, enc.index, enc.style);
+      await store.saveCheckpoint(validateMatchRecord(match));
+    }
+
+    const completed = completeMatch(
+      match,
+      { mood: 4, stress: 1 },
+      new Date().toISOString()
+    );
+    await store.saveCheckpoint(validateMatchRecord(completed));
+
+    // Reabrir almacenamiento en la misma carpeta temporal y verificar
+    const reopenedStore = new AtomicStore(tempDir);
+    await reopenedStore.ensureInitialized();
+
+    const usersData = await reopenedStore.getUsers();
+    const reopenedUser = usersData.users.find((u) => u.id === user.id);
+    expect(reopenedUser?.matchCount).toBe(1);
+
+    const persisted = await reopenedStore.getMatches();
+    expect(persisted).toHaveLength(1);
+    expect(persisted[0].id).toBe(completed.id);
+    expect(persisted[0].status).toBe('completed');
+    expect(persisted[0].metrics.stylesIdentified).toBe(6);
+    expect(persisted[0].encounters.every((e) => e.rounds.length === e.roundsTotal)).toBe(true);
   });
 });

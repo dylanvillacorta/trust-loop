@@ -79,7 +79,8 @@ export function createMatch(
   }));
 
   const normalizedSeed = seed >>> 0;
-  const matchId = id ?? `match-${normalizedSeed}-${now}`;
+  const safeNow = now.replace(/[^A-Za-z0-9_-]/g, '');
+  const matchId = id ?? `match-${normalizedSeed}-${safeNow || '0'}`.slice(0, 64);
 
   return {
     id: matchId,

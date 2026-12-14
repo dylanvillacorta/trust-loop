@@ -122,6 +122,19 @@ function tryValidateMatch(item: unknown): MatchRecord | null {
   }
 }
 
+function serializeUsersData(usersData: UsersData): UsersData {
+  return {
+    version: 1,
+    activeUserId: usersData.activeUserId,
+    users: usersData.users.map((u) => ({
+      id: u.id,
+      name: u.name,
+      createdAt: u.createdAt,
+      lastActiveAt: u.lastActiveAt,
+    })),
+  };
+}
+
 export class AtomicStore {
   private readonly customBaseDir?: string;
   private readonly writeQueues = new Map<string, Promise<unknown>>();
@@ -351,10 +364,17 @@ export class AtomicStore {
           this.activeUserId = null;
         }
 
+        const enrichedUsers: UserProfile[] = await Promise.all(
+          validatedUsers.map(async (u) => ({
+            ...u,
+            matchCount: (await this.readMatchesForUser(u.id)).length,
+          }))
+        );
+
         return {
           version: 1,
           activeUserId: resolvedActiveId,
-          users: validatedUsers,
+          users: enrichedUsers,
         };
       }
     } catch {
@@ -390,10 +410,11 @@ export class AtomicStore {
       this.activeUserId = user.id;
       usersData.activeUserId = user.id;
 
-      await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
+      await this.writeAtomic('users.json', JSON.stringify(serializeUsersData(usersData), null, 2));
       await this.ensureUserFiles(user.id);
+      const matchCount = (await this.readMatchesForUser(user.id)).length;
 
-      return { ...user };
+      return { ...user, matchCount };
     });
   }
 
@@ -412,10 +433,11 @@ export class AtomicStore {
         this.activeUserId = existing.id;
         usersData.activeUserId = existing.id;
 
-        await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
+        await this.writeAtomic('users.json', JSON.stringify(serializeUsersData(usersData), null, 2));
         await this.ensureUserFiles(existing.id);
+        const matchCount = (await this.readMatchesForUser(existing.id)).length;
 
-        return { ...existing };
+        return { ...existing, matchCount };
       }
 
       const now = new Date().toISOString();
@@ -444,9 +466,9 @@ export class AtomicStore {
       this.activeUserId = newUser.id;
       usersData.activeUserId = newUser.id;
 
-      await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
+      await this.writeAtomic('users.json', JSON.stringify(serializeUsersData(usersData), null, 2));
 
-      return { ...newUser };
+      return { ...newUser, matchCount: 0 };
     });
   }
 
@@ -470,7 +492,7 @@ export class AtomicStore {
         usersData.activeUserId = null;
       }
 
-      await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
+      await this.writeAtomic('users.json', JSON.stringify(serializeUsersData(usersData), null, 2));
 
       // Eliminar archivos aislados del usuario (confinado a baseDir/users)
       const userDir = this.resolveUserDir(userId);
