@@ -86,6 +86,7 @@ export function FeedbackScreen({
     <ScreenLayout
       title="ASÍ FUE TU PARTIDA"
       headerLeft={<BackButton onClick={onBackToMenu} />}
+      bodyClassName="screen-body--feedback"
       footerCenter={
         <Button variant="primary" onClick={onPlayAgain}>
           Jugar otra partida
@@ -112,7 +113,7 @@ export function FeedbackScreen({
           value={formatPercent(match.metrics.cooperationRate)}
           subtitle={`cooperaste en ${coopRounds} de ${totalRounds} rondas`}
           tone={isLowCoop ? 'alert' : 'yellow'}
-          valueColor="var(--text)"
+          valueColor={isLowCoop ? 'var(--text-inverse)' : 'var(--text)'}
         />
         <MetricCard
           label="Confianza con quien coopera"
@@ -155,6 +156,7 @@ export function FeedbackScreen({
 
         <div>
           <DataTable<EncounterRecord>
+            className="feedback-table"
             getRowKey={(enc) => `${match.id}-${enc.index}`}
             rows={match.encounters}
             columns={[

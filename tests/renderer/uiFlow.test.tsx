@@ -12,7 +12,9 @@ import { App } from '../../src/renderer/App';
 import { ConfirmDialog } from '../../src/renderer/components/ConfirmDialog';
 import { LikertScale } from '../../src/renderer/components/LikertScale';
 import { FeedbackScreen } from '../../src/renderer/screens/FeedbackScreen';
+import { GuideScreen } from '../../src/renderer/screens/GuideScreen';
 import { RecordsScreen } from '../../src/renderer/screens/RecordsScreen';
+import { UserSelectScreen } from '../../src/renderer/screens/UserSelectScreen';
 import type {
   MatchRecord,
   TrustLoopApi,
@@ -468,5 +470,74 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
       clickButtonByText(container, 'Ver detalle por ronda');
     });
     expect(container.textContent).toContain('R1:');
+  });
+
+  it('muestra conteo de partidas en USER_SELECT, Anterior deshabilitado en GUIDE paso 1 y tarjeta alert en FEEDBACK con cooperación baja', () => {
+    act(() => {
+      root.render(
+        <UserSelectScreen
+          users={[
+            {
+              id: 'u-3',
+              name: 'Sofía Herrera',
+              createdAt: '2026-11-16T09:00:00.000Z',
+              lastActiveAt: '2026-11-17T09:40:00.000Z',
+              matchCount: 3,
+            },
+            {
+              id: 'u-1',
+              name: 'Tomás Quispe',
+              createdAt: '2026-11-16T09:00:00.000Z',
+              lastActiveAt: '2026-11-16T15:05:00.000Z',
+              matchCount: 1,
+            },
+            {
+              id: 'u-0',
+              name: '2026-0412',
+              createdAt: '2026-11-16T09:00:00.000Z',
+              lastActiveAt: '2026-11-16T15:05:00.000Z',
+              matchCount: 0,
+            },
+          ]}
+          activeUserId="u-3"
+          errorMessage={null}
+          onSelectProfile={vi.fn().mockResolvedValue(undefined)}
+          onCreateOrEnterProfile={vi.fn().mockResolvedValue({ ok: true })}
+          onDeleteProfile={vi.fn().mockResolvedValue(undefined)}
+        />,
+      );
+    });
+
+    expect(container.textContent).toContain('3 partidas');
+    expect(container.textContent).toContain('1 partida');
+    expect(container.textContent).toContain('Sin partidas aún');
+    expect(container.querySelector('.user-select-continue-btn')).not.toBeNull();
+
+    act(() => {
+      root.render(<GuideScreen onBack={vi.fn()} onFinish={vi.fn().mockResolvedValue(undefined)} />);
+    });
+    const prevBtn = container.querySelector('.guide-prev-btn') as HTMLButtonElement;
+    expect(prevBtn).not.toBeNull();
+    expect(prevBtn.disabled).toBe(true);
+
+    let lowCoop = createMatch(12345, { mood: 3, stress: 3 }, '2026-11-16T10:15:00.000Z');
+    for (const enc of lowCoop.encounters) {
+      for (let r = 1; r <= enc.roundsTotal; r += 1) {
+        lowCoop = applyRound(lowCoop, enc.index, 'protect');
+      }
+      lowCoop = recordGuess(lowCoop, enc.index, 'unsure');
+    }
+    const lowCompleted = completeMatch(lowCoop, { mood: 3, stress: 3 }, '2026-11-16T10:30:00.000Z');
+
+    act(() => {
+      root.render(
+        <FeedbackScreen
+          match={lowCompleted}
+          onBackToMenu={vi.fn()}
+          onPlayAgain={vi.fn()}
+        />,
+      );
+    });
+    expect(container.querySelector('.feedback-card--alert')).not.toBeNull();
   });
 });
