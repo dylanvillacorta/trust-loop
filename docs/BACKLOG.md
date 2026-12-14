@@ -57,7 +57,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 ### Ola 5 — Cierre
 
-- [ ] **B7 · Capturas programáticas** (`scripts/capture-screenshots*`, `docs/capturas/`).
+- [x] **B7 · Capturas programáticas** (`scripts/capture-screenshots*`, `docs/capturas/`).
   *Acepta:* `pnpm docs:screenshots` genera todas las pantallas y estados de la sección 13 sin tocar la carpeta real.
 - [x] **B8 · Empaquetado** (`electron-builder.yml`, `build/`, `tests/packaging/`). Ícono de aplicación derivado del símbolo
   infinito oficial (`src/renderer/assets/logo/infinity.svg`).
