@@ -7,23 +7,13 @@ import {
   ToggleSwitch,
   VolumeSlider,
 } from '../components';
+import { SettingsPreview } from '../components/SettingsPreview';
 
 export interface SettingsScreenProps {
   settings: UserSettings;
   onUpdateSettings: (patch: Partial<UserSettings>) => Promise<void>;
   onOpenGuide: () => void;
   onBack: () => void;
-}
-
-function SettingsPreviewSlot(): React.ReactElement {
-  return (
-    <section
-      className="settings-preview-slot"
-      aria-label="Vista previa en vivo"
-    >
-      Vista previa en vivo disponible en el siguiente módulo.
-    </section>
-  );
 }
 
 export function SettingsScreen({
@@ -117,7 +107,10 @@ export function SettingsScreen({
           </div>
         </section>
 
-        <SettingsPreviewSlot />
+        <SettingsPreview
+          highContrast={settings.highContrast}
+          textSize={settings.textSize}
+        />
       </div>
     </ScreenLayout>
   );
