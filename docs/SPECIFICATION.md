@@ -121,12 +121,12 @@ SPLASH ──(~2.5 s)──▶ USER_SELECT ──(seleccionar / crear)──▶ 
                                                               │
        ┌──────────────────┬───────────────────┬───────────────┤
        ▼                  ▼                   ▼               ▼
-   [Continuar]         [Jugar]           [Ver avance]     [Ajustes]
+   [Continuar]         [Jugar]           [Ver avance]     [Configuración]
    (si hay en curso)      │                   │               │
        │                  ▼                   ▼               ▼
        │      (diálogo si hay partida     RECORDS         SETTINGS
        │       en curso) GUIDE (1.ª vez)                      │
-       │                  │                                   │ (Ver guía → GUIDE → SETTINGS)
+       │                  │                                   │ (Ver instrucciones → GUIDE → SETTINGS)
        │                  ▼
        │                 PRE (autorreporte inicial)
        │                  │
@@ -143,14 +143,14 @@ SPLASH ──(~2.5 s)──▶ USER_SELECT ──(seleccionar / crear)──▶ 
 | :--- | :--- |
 | `SPLASH` | Logotipo centrado de `TrustLoop` con fundido breve (respeta `reduceMotion` y `prefers-reduced-motion`). Sin botones; avanza automáticamente a `USER_SELECT` tras ~2.5 s. En paralelo precarga por IPC usuarios, perfil activo, ajustes e historial; ante cualquier fallo usa valores por defecto sin bloquear el arranque. |
 | `USER_SELECT` | Lista perfiles locales aislados (nombre y última actividad) con botón `Continuar` y botón eliminar por perfil (ícono de papelera con `aria-label`). Panel «Ingresar o crear perfil» (máx. 32 caracteres; botón deshabilitado si está vacío o inválido) con botón `Crear perfil` en el pie. Seleccionar con clic, `Enter` o `Espacio` lleva a `MENU`. Eliminar abre diálogo modal (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`, foco atrapado, cierre con `Escape`); si se elimina el perfil activo, ajustes e historial vuelven a valores por defecto. |
-| `MENU` | Botón superior izquierdo `Cambiar usuario` con el nombre del perfil activo (lleva a `USER_SELECT`). Marca `TrustLoop` centrada y **una fila centrada de botones circulares** con ícono y nombre corto: `Continuar` (solo si existe partida `in_progress`; primero y destacado, con línea secundaria «Compañero N de 6 · Ronda M»), `Jugar`, `Ver avance` y `Ajustes`. `Jugar` con una partida `in_progress` abre el diálogo modal *Empezar una partida nueva* (`Descartar y empezar`) que llama a `discardMatch()`. Incluye el aviso de alcance no clínico al pie. |
-| `GUIDE` | Guía de 3 pasos (`Paso N de 3`) con `Anterior`, `Siguiente` / `Empezar`, `Omitir` y `BackButton`: (1) cooperar o protegerse y la tabla de puntos, (2) cada compañero tiene un estilo que se descubre observando; dos bloques, el segundo con menos rondas y estilos más difíciles, (3) antes y después de jugar se responde cómo te sientes; durante la partida solo se ve el resultado de cada ronda y la retroalimentación llega al final. Al finalizar u omitir por primera vez marca `hasSeenGuide = true` y avanza a `PRE`; si se abrió desde `SETTINGS`, regresa a `SETTINGS`. |
-| `SETTINGS` | Ajustes por perfil aplicados y guardados al instante (sin botón guardar): **Alto contraste**, **Tamaño de texto** (`normal` / `large`), **Reducir movimiento**, **Sonido** (interruptor) y **Volumen** (deslizador `0..1` con `aria-label`, deshabilitado cuando el sonido está apagado), **Ver guía de nuevo** (abre `GUIDE`) y **Vista previa en vivo** (§7, mostrando la fase `decide`). Botón `Volver al menú`. No hay ajustes propios de TrustLoop. |
+| `MENU` | Botón superior izquierdo `Cambiar usuario` con el nombre del perfil activo (lleva a `USER_SELECT`). Marca `TrustLoop` centrada y **una fila centrada de botones circulares** con ícono y nombre corto: `Continuar` (solo si existe partida `in_progress`; primero y destacado, con línea secundaria «Compañero N de 6 · Ronda M»), `Jugar`, `Ver avance` y `Configuración`. `Jugar` con una partida `in_progress` abre el diálogo modal *Empezar una partida nueva* (`Descartar y empezar`) que llama a `discardMatch()`. Incluye el aviso de alcance no clínico al pie. |
+| `GUIDE` | Instrucciones de 3 pasos (`Paso N de 3`) con `Anterior`, `Siguiente` / `Empezar`, `Omitir` y `BackButton`: (1) cooperar o protegerse y la tabla de puntos, (2) cada compañero tiene un estilo que se descubre observando; dos bloques, el segundo con menos rondas y estilos más difíciles, (3) antes y después de jugar se responde cómo te sientes; durante la partida solo se ve el resultado de cada ronda y la retroalimentación llega al final. Al finalizar u omitir por primera vez marca `hasSeenGuide = true` y avanza a `PRE`; si se abrió desde `SETTINGS`, regresa a `SETTINGS`. |
+| `SETTINGS` | Ajustes por perfil aplicados y guardados al instante (sin botón guardar): **Alto contraste**, **Tamaño de texto** (`normal` / `large`), **Reducir movimiento**, **Sonido** (interruptor) y **Volumen** (deslizador `0..1` con `aria-label`, deshabilitado cuando el sonido está apagado), **Ver instrucciones** (abre `GUIDE`) y **Vista previa en vivo** (§7, mostrando la fase `decide`). Botón `Volver al menú`. No hay ajustes propios de TrustLoop. |
 | `RECORDS` | Historial del perfil activo: **Resumen de partidas** con 4 tarjetas (`Partidas`, `Promedio cooperación`, `Ánimo` y `Estrés` de la última partida) y tabla **Historial de partidas** con fecha, estado (`COMPLETADA` / `EN CURSO`), puntaje individual, puntaje grupal, nivel de cooperación, respuesta ante una traición, estilos identificados y variación de ánimo y estrés inicial → final (`—` en lo que aún no se jugó o no aplica). Seleccionar una fila (clic, `Enter` o `Espacio`) muestra el detalle por compañero (bloque, estilo real, estilo supuesto, cooperación, puntos de cada uno) y por ronda, con botón `Ver retroalimentación` para partidas completadas. Una partida `in_progress` muestra solo lo jugado y no revela estilos. Sin exportación de archivos. |
 | `PRE` | Autorreporte inicial: dos escalas obligatorias de 1 a 5, `Estado de ánimo` y `Nivel de estrés o frustración`, con pie «Se guarda en esta PC, por perfil». `Empezar partida` (`Enter`) se habilita al responder ambas y crea la partida (primer checkpoint); `Anterior` / `Volver al menú` regresa sin crear partida. |
 | `GAME` | Partida en dos bloques (§5.1). Cabecera fija con `BLOQUE N · COMPAÑERO N DE 6 · NOMBRE`, `Ronda M de R` con puntos de progreso y `Pausar y salir al menú`. Panel lateral con el historial de decisiones del encuentro actual y la tabla de puntos. Fases: `intro` (presenta al compañero N de 6 con su ilustración, el bloque y las rondas; al empezar el Bloque 2 avisa que hay menos rondas y estilos más difíciles; botón `Empezar a jugar`, `Enter`/`Espacio`, sin `Anterior`), `decide` (dos botones grandes `Cooperar` [`C`] y `Protegerme` [`P`]; sin límite de tiempo), `result` (revela ambas decisiones y los puntos de esa ronda; `Siguiente ronda`, `Enter`/`Espacio`) y `guess` (tras la última ronda: «¿Cómo crees que juega <nombre>?» con los 6 estilos + `No estoy seguro`; botón `Siguiente compañero` o `Terminar partida` en el sexto encuentro, habilitado solo tras elegir). No muestra acumulados, estilos ni valoraciones. |
 | `POST` | Autorreporte final al cerrar el sexto encuentro: las mismas dos escalas y pie «Se guarda en esta PC, por perfil». `Ver retroalimentación` (`Enter`) se habilita al responder ambas y marca la partida como `completed`. |
-| `FEEDBACK` | Retroalimentación de la partida completada con título «Así fue tu partida»: cinco tarjetas (`Puntaje individual`, `Puntaje grupal`, `Nivel de cooperación`, `Confianza con quien coopera`, `Respuesta ante una traición`), estilos identificados, variación de ánimo y estrés, mensajes formativos del catálogo (§5.6), tabla por compañero (bloque, estilo revelado, estilo supuesto, tu cooperación, tus puntos, sus puntos) y detalle por ronda desplegable. Botones `Volver al menú` y `Jugar otra partida`. También se abre desde `RECORDS` para una partida completada. |
+| `FEEDBACK` | Resultados de la partida completada con título «RESULTADOS»: cinco tarjetas (`Puntaje individual`, `Puntaje grupal`, `Nivel de cooperación`, `Confianza con quien coopera`, `Respuesta ante una traición`), estilos identificados, variación de ánimo y estrés, mensajes formativos del catálogo (§5.6), tabla por compañero (bloque, estilo revelado, estilo supuesto, tu cooperación, tus puntos, sus puntos) y detalle por ronda desplegable. Botones `Volver al menú` y `Jugar otra partida`. También se abre desde `RECORDS` para una partida completada. |
 
 ---
 
@@ -245,7 +245,7 @@ Todas se calculan en `src/logic/` a partir de las rondas guardadas; nunca se edi
 
 ---
 
-## 7. Ajustes
+## 7. Configuración
 
 Todos los ajustes se aplican al instante en toda la aplicación y se persisten automáticamente en el perfil activo (sin botón guardar):
 
@@ -255,9 +255,9 @@ Todos los ajustes se aplican al instante en toda la aplicación y se persisten a
 | **Tamaño de texto** | `'normal' \| 'large'` | Escala la tipografía de toda la interfaz. |
 | **Reducir movimiento** | `boolean` (`reduceMotion`) | Suprime o simplifica el fundido de `SPLASH`, la aparición del resultado de la ronda y las transiciones entre compañeros. Respeta además `prefers-reduced-motion` del sistema. |
 | **Sonido y volumen** | `audioEnabled: boolean`, `audioVolume: number` (`0..1`) | Silencia o activa los efectos sonoros y gradúa el volumen; el deslizador se deshabilita cuando el sonido está apagado. |
-| **Ver guía de nuevo** | Acción | Abre `GUIDE` y regresa a `SETTINGS` al completar, omitir o pulsar volver. |
+| **Ver instrucciones** | Acción | Abre `GUIDE` y regresa a `SETTINGS` al completar, omitir o pulsar volver. |
 
-- **Vista previa en Ajustes:** tarjeta en vivo con una vista reducida de la fase `decide` (compañero de ejemplo, los dos botones de decisión y una fila de la tabla de puntos) que refleja de inmediato los cambios de alto contraste y tamaño de texto.
+- **Vista previa en Configuración:** tarjeta en vivo con una vista reducida de la fase `decide` (compañero de ejemplo, los dos botones de decisión y una fila de la tabla de puntos) que refleja de inmediato los cambios de alto contraste y tamaño de texto.
 - **Sin ajustes propios de TrustLoop:** la dificultad, el número de rondas y los estilos son fijos para que todas las partidas sean comparables.
 
 ---

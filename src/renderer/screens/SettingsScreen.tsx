@@ -28,7 +28,7 @@ export function SettingsScreen({
 
   return (
     <ScreenLayout
-      title="AJUSTES"
+      title="CONFIGURACIÓN"
       headerRight="Se guarda al instante · por perfil"
       footerRight={<BackButton onClick={onBack} />}
     >
@@ -100,9 +100,9 @@ export function SettingsScreen({
           </div>
 
           <div className="settings-row">
-            <span className="settings-label">Guía rápida</span>
+            <span className="settings-label">Instrucciones</span>
             <Button variant="secondary" compact onClick={onOpenGuide}>
-              Ver guía de nuevo
+              Ver instrucciones
             </Button>
           </div>
         </section>

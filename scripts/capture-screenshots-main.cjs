@@ -259,7 +259,7 @@ async function run() {
   await shot('05-menu-sin-partida.png');
 
   // 6-8. SETTINGS (normal, alto contraste, texto grande)
-  await clickButtonByText('Ajustes');
+  await clickButtonByText('Configuración');
   await waitText('Se guarda al instante');
   await shot('06-settings-normal.png');
 
@@ -275,8 +275,8 @@ async function run() {
   await clickButtonByText('Normal');
   await setToggleRow('Reducir movimiento', true);
 
-  // 9-11. GUIDE (pasos 1, 2 y 3 desde Ajustes)
-  await clickButtonByText('Ver guía de nuevo');
+  // 9-11. GUIDE (pasos 1, 2 y 3 desde Configuración)
+  await clickButtonByText('Ver instrucciones');
   await waitText('Paso 1 de 3');
   await shot('09-guide-paso-1.png');
 
@@ -452,7 +452,7 @@ async function run() {
 
   // 24. FEEDBACK de una partida completa
   await clickButtonByText('Ver retroalimentación');
-  await waitText('ASÍ FUE TU PARTIDA');
+  await waitText('RESULTADOS');
   await shot('24-feedback-partida-completa.png');
 
   // Segunda partida: siempre Protegerme -> cooperación baja (0%) sin traiciones con respuesta
@@ -500,7 +500,7 @@ async function run() {
   })()`);
   await wait(100);
   await clickButtonByText('Ver retroalimentación');
-  await waitText('ASÍ FUE TU PARTIDA');
+  await waitText('RESULTADOS');
 
   // 25. FEEDBACK cooperación baja sin traiciones con respuesta
   await shot('25-feedback-cooperacion-baja.png');

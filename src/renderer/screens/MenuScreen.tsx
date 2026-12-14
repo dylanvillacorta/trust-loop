@@ -122,7 +122,7 @@ export function MenuScreen({
                 className="menu-circle-icon"
               />
             </span>
-            <span className="menu-circle-label">Ajustes</span>
+            <span className="menu-circle-label">Configuración</span>
           </button>
         </nav>
       </main>
