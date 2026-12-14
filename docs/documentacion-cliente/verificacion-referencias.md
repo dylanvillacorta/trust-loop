@@ -3,11 +3,11 @@
 Registro de verificación de las fuentes citadas en la Memoria Descriptiva de **TrustLoop**, conforme a las secciones 6 y 12 de [`criterios-documentacion-cliente.md`](criterios-documentacion-cliente.md).
 
 - **Fecha de verificación:** 2026-12-14
-- **Criterios verificados:** año de publicación $\ge 2023$ (máximo 3 años respecto a diciembre de 2026), acceso abierto público con texto completo en línea (PubMed Central / Europe PMC) y metadatos contrastados contra fuentes primarias (API de Europe PMC `resultType=core`).
+- **Criterios verificados:** año de publicación $\ge 2023$ (máximo 3 años respecto a diciembre de 2026), acceso abierto público con texto completo en línea (PubMed Central / Europe PMC) y metadatos contrastados contra fuentes primarias (CrossRef, API de Europe PMC `resultType=core` y XML completo de PMC vía NCBI E-utilities).
 
 ## 1. `li2026evolution`
 
-- **Autores confirmados:** ShangJun Li, Avijit Deb Nath y Md Hadi Al-Amin.
+- **Autores confirmados:** ShangJun Li, Avijit Deb Nath y Md. Hadi Al-amin.
 - **Título:** *Evolution of strategies in iterated games: a deep multi-agent reinforcement learning approach with hybrid genetic and CMA-ES optimization*.
 - **Revista:** *Frontiers in Artificial Intelligence*, vol. 9, art. 1844089.
 - **Año:** 2026.

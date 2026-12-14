@@ -121,12 +121,12 @@ SPLASH ──(~2.5 s)──▶ USER_SELECT ──(seleccionar / crear)──▶ 
                                                               │
        ┌──────────────────┬───────────────────┬───────────────┤
        ▼                  ▼                   ▼               ▼
-   [Continuar]         [Jugar]           [Ver avance]     [Ajustes]
+   [Continuar]         [Jugar]           [Ver avance]     [Configuración]
    (si hay en curso)      │                   │               │
        │                  ▼                   ▼               ▼
        │      (diálogo si hay partida     RECORDS         SETTINGS
        │       en curso) GUIDE (1.ª vez)                      │
-       │                  │                                   │ (Ver guía → GUIDE → SETTINGS)
+       │                  │                                   │ (Ver instrucciones → GUIDE → SETTINGS)
        │                  ▼
        │                 PRE (autorreporte inicial)
        │                  │
@@ -245,7 +245,7 @@ Todas se calculan en `src/logic/` a partir de las rondas guardadas; nunca se edi
 
 ---
 
-## 7. Ajustes
+## 7. Configuración
 
 Todos los ajustes se aplican al instante en toda la aplicación y se persisten automáticamente en el perfil activo (sin botón guardar):
 
@@ -255,9 +255,9 @@ Todos los ajustes se aplican al instante en toda la aplicación y se persisten a
 | **Tamaño de texto** | `'normal' \| 'large'` | Escala la tipografía de toda la interfaz. |
 | **Reducir movimiento** | `boolean` (`reduceMotion`) | Suprime o simplifica el fundido de `SPLASH`, la aparición del resultado de la ronda y las transiciones entre compañeros. Respeta además `prefers-reduced-motion` del sistema. |
 | **Sonido y volumen** | `audioEnabled: boolean`, `audioVolume: number` (`0..1`) | Silencia o activa los efectos sonoros y gradúa el volumen; el deslizador se deshabilita cuando el sonido está apagado. |
-| **Ver guía de nuevo** | Acción | Abre `GUIDE` y regresa a `SETTINGS` al completar, omitir o pulsar volver. |
+| **Ver instrucciones** | Acción | Abre `GUIDE` y regresa a `SETTINGS` al completar, omitir o pulsar volver. |
 
-- **Vista previa en Ajustes:** tarjeta en vivo con una vista reducida de la fase `decide` (compañero de ejemplo, los dos botones de decisión y una fila de la tabla de puntos) que refleja de inmediato los cambios de alto contraste y tamaño de texto.
+- **Vista previa en Configuración:** tarjeta en vivo con una vista reducida de la fase `decide` (compañero de ejemplo, los dos botones de decisión y una fila de la tabla de puntos) que refleja de inmediato los cambios de alto contraste y tamaño de texto.
 - **Sin ajustes propios de TrustLoop:** la dificultad, el número de rondas y los estilos son fijos para que todas las partidas sean comparables.
 
 ---
