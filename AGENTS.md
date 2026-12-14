@@ -319,8 +319,9 @@ Reglas de monitoreo:
 | :--- | :--- |
 | [`README.md`](README.md) | Descripción ejecutiva: qué es y para qué sirve. Sin detalles técnicos. |
 | [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md) | Todo lo técnico y funcional: stack y dependencias aprobadas, pantallas, reglas del juego, métricas, datos, persistencia, convenciones de código y empaquetado. |
-| `docs/BACKLOG.md` | Backlog con un sprint. **Aún no existe:** se crea al planificar el sprint. Cada ítem se marca como completado en la misma rama que lo integra; con todos completados se prepara el release (§3). |
-| [`docs/wireframe/wireframe-trustloop.html`](docs/wireframe/wireframe-trustloop.html) | Flujo e interfaz funcional. Manda sobre la especificación hasta que exista el diseño oficial del diseñador. |
+| [`docs/BACKLOG.md`](docs/BACKLOG.md) | Backlog del sprint hacia `v0.1.0`. Cada ítem se marca como completado en la misma rama que lo integra; con todos completados se prepara el release (§3). |
+| [`docs/diseno/README.md`](docs/diseno/README.md) | Estética oficial de Figma (paleta, tipografía, mapa de 26 pantallas y recursos gráficos). |
+| [`docs/wireframe/wireframe-trustloop.html`](docs/wireframe/wireframe-trustloop.html) | Flujo e interfaz funcional. Manda en flujo salvo donde el diseño oficial lo cambia. |
 
 La estética (colores, tipografía, iconos, ilustraciones de los compañeros) la define el diseñador externo: ningún agente
 la inventa.
