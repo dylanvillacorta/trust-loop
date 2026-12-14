@@ -71,6 +71,20 @@
   --border-subtle: #d0daf0;
   --border-strong: #192c52;
   --focus-ring: #365cf4;
+
+  /* Superficies de tarjetas semánticas y modal */
+  --backdrop: rgba(25, 44, 82, 0.45);
+  --card-salmon-bg: #ffebe6;
+  --card-teal-bg: #d9f7f1;
+  --card-yellow-bg: #fff4c4;
+  --card-violet-bg: #ede4ff;
+  --card-blue-bg: #dde6fc;
+  --card-alert-bg: #ff947d;
+  --card-alert-border: #ff3c3c;
+  --badge-text-inverse: #ffffff;
+  --status-success: #087f73;
+  --status-in-progress: #ff8a73;
+  --status-mismatch: #586782;
 }
 
 /* Alto contraste: colores derivados de la misma paleta con contraste AA o superior */
@@ -107,6 +121,19 @@
   --border-subtle: #6b7da3;
   --border-strong: #0d1830;
   --focus-ring: #0d1830;
+
+  --backdrop: rgba(13, 24, 48, 0.65);
+  --card-salmon-bg: #ffd9d1;
+  --card-teal-bg: #c7efe7;
+  --card-yellow-bg: #ffe999;
+  --card-violet-bg: #e1d4ff;
+  --card-blue-bg: #cbd8fa;
+  --card-alert-bg: #ffd4cc;
+  --card-alert-border: #9e1414;
+  --badge-text-inverse: #ffffff;
+  --status-success: #065c52;
+  --status-in-progress: #b83d25;
+  --status-mismatch: #2d3c59;
 }
 
 /* Variante de texto grande */
