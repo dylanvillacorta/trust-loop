@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { soundEngine } from './audio';
 import { useAppState, type UseAppStateOptions } from './hooks/useAppState';
 import {
   FeedbackScreen,
@@ -19,6 +20,13 @@ export interface AppProps {
 
 export function App({ stateOptions }: AppProps = {}): React.ReactElement {
   const state = useAppState(stateOptions);
+
+  useEffect(() => {
+    soundEngine.setConfig({
+      enabled: state.settings.audioEnabled,
+      volume: state.settings.audioVolume,
+    });
+  }, [state.settings.audioEnabled, state.settings.audioVolume]);
 
   const renderScreen = (): React.ReactElement => {
     switch (state.screen) {
@@ -82,6 +90,7 @@ export function App({ stateOptions }: AppProps = {}): React.ReactElement {
         return (
           <GameScreen
             match={state.currentMatch}
+            reduceMotion={state.settings.reduceMotion}
             onExitToMenu={() => state.navigateTo('MENU')}
             onSaveCheckpoint={state.saveGameCheckpoint}
             onFinishEncounters={() => state.navigateTo('POST')}
