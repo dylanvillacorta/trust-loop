@@ -32,7 +32,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 - [x] **B2 · Persistencia e IPC.** Frontera: `electron/storage/`, `electron/ipcValidation.ts`, handlers en
   `electron/main.ts`, `electron/preload.ts`, `tests/storage/`.
   *Acepta:* tests con carpeta temporal en los tres escenarios, aislamiento entre perfiles, argumentos inválidos rechazados.
-- [ ] **B3 · Lógica pura.** Frontera: `src/logic/` salvo `profileName.ts`, `src/shared/feedbackTexts.ts`, `tests/logic/`:
+- [x] **B3 · Lógica pura.** Frontera: `src/logic/` salvo `profileName.ts`, `src/shared/feedbackTexts.ts`, `tests/logic/`:
   `createMatch`, `payoff`, `partnerDecision`, `resolveRound`, `computeMetrics`, `selectFeedback`, `getResumeState`,
   `getStartDestination`.
   *Acepta:* cada regla de la sección 5 cubierta por tests deterministas.
