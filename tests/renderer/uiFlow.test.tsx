@@ -450,7 +450,7 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
     });
     expect(onOpenFeedback).toHaveBeenCalledWith(completed);
 
-    // Renderizar FeedbackScreen
+    // Renderizar FeedbackScreen (entra por el resumen)
     act(() => {
       root.render(
         <FeedbackScreen
@@ -461,6 +461,15 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
       );
     });
     expect(container.textContent).toContain('RESULTADOS');
+    expect(container.textContent).toContain('Nivel de cooperación');
+    expect(container.textContent).toContain('Respuesta ante una traición');
+    expect(container.textContent).toContain('Ver resultados completos');
+    expect(container.textContent).not.toContain('Puntaje individual');
+
+    // Pasar a la vista completa
+    act(() => {
+      clickButtonByText(container, 'Ver resultados completos');
+    });
     expect(container.textContent).toContain('Puntaje individual');
     expect(container.textContent).toContain('Puntaje grupal');
     expect(container.textContent).toContain('Estilos identificados: 5 de 6');
@@ -470,6 +479,13 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
       clickButtonByText(container, 'Ver detalle por ronda');
     });
     expect(container.textContent).toContain('R1:');
+
+    // Volver al resumen
+    act(() => {
+      clickButtonByText(container, 'Volver');
+    });
+    expect(container.textContent).toContain('Ver resultados completos');
+    expect(container.textContent).not.toContain('Puntaje individual');
   });
 
   it('muestra conteo de partidas en USER_SELECT, Anterior deshabilitado en GUIDE paso 1 y tarjeta alert en FEEDBACK con cooperación baja', () => {
@@ -538,6 +554,98 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
         />,
       );
     });
+    expect(container.querySelector('.feedback-card--summary-alert')).not.toBeNull();
+    expect(container.querySelector('.feedback-card--summary-teal')).not.toBeNull();
+    act(() => {
+      clickButtonByText(container, 'Ver resultados completos');
+    });
     expect(container.querySelector('.feedback-card--alert')).not.toBeNull();
+  });
+
+  it('inicia FEEDBACK siempre en resumen tras abrir desde RECORDS o tras Jugar otra partida y completar POST', async () => {
+    const completed1 = buildCompletedMatch();
+    let second = createMatch(
+      67890,
+      { mood: 2, stress: 4 },
+      '2026-11-17T10:00:00.000Z',
+      'match-completed-2',
+    );
+    for (const enc of second.encounters) {
+      for (let r = 1; r <= enc.roundsTotal; r += 1) {
+        second = applyRound(second, enc.index, 'protect');
+      }
+      second = recordGuess(second, enc.index, 'unsure');
+    }
+    const completed2 = completeMatch(
+      second,
+      { mood: 3, stress: 3 },
+      '2026-11-17T10:20:00.000Z',
+    );
+
+    // Partida en curso ya en el último encuentro terminado? No, iniciamos en RECORDS con 2 partidas completadas
+    const { api } = createMockApi({
+      users: [
+        {
+          id: 'u1',
+          name: 'Sofía',
+          createdAt: '2026-11-16T09:00:00.000Z',
+          lastActiveAt: '2026-11-17T10:20:00.000Z',
+        },
+      ],
+      activeUserId: 'u1',
+      settings: { hasSeenGuide: true },
+      matches: [completed2, completed1],
+    });
+    window.trustLoopApi = api;
+
+    await act(async () => {
+      root.render(<App stateOptions={{ initialScreen: 'RECORDS' }} />);
+    });
+
+    // Abrir primera partida desde RECORDS -> debe iniciar en resumen
+    const rows = container.querySelectorAll('tbody tr');
+    expect(rows).toHaveLength(2);
+    await act(async () => {
+      (rows[0] as HTMLTableRowElement).click();
+    });
+    await act(async () => {
+      clickButtonByText(container, 'Ver retroalimentación');
+    });
+    expect(container.querySelectorAll('.feedback-card')).toHaveLength(2);
+    expect(container.textContent).toContain('Ver resultados completos');
+
+    // Pasar a vista completa y volver al menú
+    await act(async () => {
+      clickButtonByText(container, 'Ver resultados completos');
+    });
+    expect(container.querySelectorAll('.feedback-card')).toHaveLength(5);
+    await act(async () => {
+      clickButtonByText(container, 'Volver al menú');
+    });
+    expect(container.textContent).toContain('Ver avance');
+
+    // Ir de nuevo a RECORDS y abrir otra partida -> debe arrancar otra vez en resumen
+    await act(async () => {
+      clickButtonByText(container, 'Ver avance');
+    });
+    const rowsAgain = container.querySelectorAll('tbody tr');
+    await act(async () => {
+      (rowsAgain[1] as HTMLTableRowElement).click();
+    });
+    await act(async () => {
+      clickButtonByText(container, 'Ver retroalimentación');
+    });
+    expect(container.querySelectorAll('.feedback-card')).toHaveLength(2);
+    expect(container.textContent).toContain('Ver resultados completos');
+
+    // Pasar a completa y pulsar Jugar otra partida -> va a PRE
+    await act(async () => {
+      clickButtonByText(container, 'Ver resultados completos');
+    });
+    expect(container.querySelectorAll('.feedback-card')).toHaveLength(5);
+    await act(async () => {
+      clickButtonByText(container, 'Jugar otra partida');
+    });
+    expect(container.textContent).toContain('ANTES DE EMPEZAR');
   });
 });
