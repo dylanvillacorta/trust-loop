@@ -19,7 +19,8 @@ Referencia visual aprobada proveniente del tablero de Figma **TrustLoop** (26 pa
 | `17.png`–`20.png` | `GAME` `result` (ambos cooperan; cooperaste y el otro se protegió; te protegiste y el otro cooperó; ambos se protegieron en Bloque 2, 5 rondas) |
 | `21.png` | `GAME` `guess` (*¿Cómo crees que juega Bruno?*, 6 estilos y *No estoy seguro*) |
 | `23.png` | `POST` (autorreporte final Likert 1–5) |
-| `25.png`–`26.png` | `FEEDBACK` (*Así fue tu partida*, 5 tarjetas, mensajes, tabla por compañero, detalle por ronda desplegable; variante con cooperación baja y respuesta ante traición sin datos) |
+| `25.png` | `FEEDBACK` vista completa (*Así fue tu partida*, 5 tarjetas, 4 mensajes, tabla por compañero, detalle por ronda desplegable) |
+| `26.png` | `FEEDBACK` vista de resumen previa (2 tarjetas —Nivel de cooperación y Respuesta ante una traición— y mensaje de cooperación; variante con cooperación baja y sin traiciones con respuesta) |
 
 ## Paleta oficial
 

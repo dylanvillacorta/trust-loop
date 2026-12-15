@@ -450,10 +450,16 @@ async function run() {
   await wait(100);
   await shot('23-post.png');
 
-  // 24. FEEDBACK de una partida completa
+  // 24. FEEDBACK resumen de una partida completa
   await clickButtonByText('Ver retroalimentación');
   await waitText('RESULTADOS');
-  await shot('24-feedback-partida-completa.png');
+  await waitText('Ver resultados completos');
+  await shot('24-feedback-resumen.png');
+
+  // 25. FEEDBACK vista completa de una partida completa
+  await clickButtonByText('Ver resultados completos');
+  await waitText('Puntaje individual');
+  await shot('25-feedback-partida-completa.png');
 
   // Segunda partida: siempre Protegerme -> cooperación baja (0%) sin traiciones con respuesta
   await clickButtonByText('Jugar otra partida');
@@ -502,20 +508,20 @@ async function run() {
   await clickButtonByText('Ver retroalimentación');
   await waitText('RESULTADOS');
 
-  // 25. FEEDBACK cooperación baja sin traiciones con respuesta
-  await shot('25-feedback-cooperacion-baja.png');
+  // 26. FEEDBACK resumen cooperación baja sin traiciones con respuesta
+  await shot('26-feedback-resumen-cooperacion-baja.png');
 
-  // 26. RECORDS lista
+  // 27. RECORDS lista
   await clickSelector('button.btn-back');
   await waitText('Jugar');
   await clickButtonByText('Ver avance');
   await waitText('Historial de partidas');
-  await shot('26-records-lista.png');
+  await shot('27-records-lista.png');
 
-  // 27. RECORDS detalle
+  // 28. RECORDS detalle
   await clickSelector('tr[aria-label^="Ver detalle de partida"]');
   await waitText('Detalle por compañero');
-  await shot('27-records-detalle.png');
+  await shot('28-records-detalle.png');
 
   console.log('Todas las capturas generadas correctamente en:', outDir);
   if (!win.isDestroyed()) {
