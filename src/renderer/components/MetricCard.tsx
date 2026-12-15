@@ -5,7 +5,15 @@ export interface MetricCardProps {
   value: string;
   subtitle?: string;
   tag?: string;
-  tone?: 'salmon' | 'teal' | 'yellow' | 'violet' | 'blue' | 'alert';
+  tone?:
+    | 'salmon'
+    | 'teal'
+    | 'yellow'
+    | 'violet'
+    | 'blue'
+    | 'alert'
+    | 'summary-alert'
+    | 'summary-teal';
   valueColor?: string;
 }
 

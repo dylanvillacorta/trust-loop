@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   formatBetrayalResponse,
   formatPercent,
@@ -32,7 +32,31 @@ export function FeedbackScreen({
   onBackToMenu,
   onPlayAgain,
 }: FeedbackScreenProps): React.ReactElement {
+  const [view, setView] = useState<'summary' | 'complete'>('summary');
   const [showRoundsDetail, setShowRoundsDetail] = useState(false);
+
+  useEffect(() => {
+    setView('summary');
+    setShowRoundsDetail(false);
+  }, [match.id]);
+
+  useEffect(() => {
+    if (view !== 'summary') {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Enter') {
+        const activeTag = document.activeElement?.tagName;
+        if (activeTag === 'BUTTON' || activeTag === 'A') {
+          return;
+        }
+        event.preventDefault();
+        setView('complete');
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [view]);
 
   const messages = useMemo(() => selectFeedback(match), [match]);
 
@@ -75,18 +99,79 @@ export function FeedbackScreen({
     [cooperatorEncounters],
   );
 
+  const coopValue = formatPercent(match.metrics.cooperationRate);
+  const coopSubtitle = `cooperaste en ${coopRounds} de ${totalRounds} rondas`;
   const betrayalDisplay = formatBetrayalResponse(match.metrics.betrayalResponses);
   const betrayalTotal =
     match.metrics.betrayalResponses.cooperated +
     match.metrics.betrayalResponses.protected;
+  const betrayalSubtitle =
+    betrayalTotal > 0
+      ? 'veces volviste a cooperar en la ronda siguiente'
+      : betrayalDisplay.description;
 
   const isLowCoop = Math.round(match.metrics.cooperationRate * 100) <= 33;
+
+  if (view === 'summary') {
+    return (
+      <ScreenLayout
+        title="RESULTADOS"
+        headerLeft={<BackButton onClick={onBackToMenu} />}
+        bodyClassName="screen-body--feedback"
+        footerLeft={
+          <Button variant="secondary" onClick={onPlayAgain}>
+            Jugar otra partida
+          </Button>
+        }
+        footerRight={
+          <Button
+            variant="primary"
+            kbdHint="Enter"
+            onClick={() => setView('complete')}
+          >
+            Ver resultados completos
+          </Button>
+        }
+      >
+        <div className="feedback-summary-view">
+          <div className="feedback-summary-cards">
+            <MetricCard
+              label="Nivel de cooperación"
+              value={coopValue}
+              subtitle={coopSubtitle}
+              tone={isLowCoop ? 'summary-alert' : 'yellow'}
+              valueColor={isLowCoop ? undefined : 'var(--text)'}
+            />
+            <MetricCard
+              label="Respuesta ante una traición"
+              value={betrayalDisplay.value}
+              subtitle={betrayalSubtitle}
+              tone="summary-teal"
+              valueColor={betrayalTotal > 0 ? 'var(--primary)' : undefined}
+            />
+          </div>
+
+          <section
+            className="feedback-summary-message"
+            aria-label="Resumen de cooperación"
+          >
+            <p>{messages.cooperation}</p>
+          </section>
+        </div>
+      </ScreenLayout>
+    );
+  }
 
   return (
     <ScreenLayout
       title="RESULTADOS"
-      headerLeft={<BackButton onClick={onBackToMenu} />}
+      headerLeft={<BackButton label="Volver" onClick={() => setView('summary')} />}
       bodyClassName="screen-body--feedback"
+      footerLeft={
+        <Button variant="secondary" onClick={onBackToMenu}>
+          Volver al menú
+        </Button>
+      }
       footerCenter={
         <Button variant="primary" onClick={onPlayAgain}>
           Jugar otra partida
@@ -110,8 +195,8 @@ export function FeedbackScreen({
         />
         <MetricCard
           label="Nivel de cooperación"
-          value={formatPercent(match.metrics.cooperationRate)}
-          subtitle={`cooperaste en ${coopRounds} de ${totalRounds} rondas`}
+          value={coopValue}
+          subtitle={coopSubtitle}
           tone={isLowCoop ? 'alert' : 'yellow'}
           valueColor={isLowCoop ? 'var(--text-inverse)' : 'var(--text)'}
         />
@@ -125,11 +210,7 @@ export function FeedbackScreen({
         <MetricCard
           label="Respuesta ante una traición"
           value={betrayalDisplay.value}
-          subtitle={
-            betrayalTotal > 0
-              ? 'veces volviste a cooperar en la ronda siguiente'
-              : betrayalDisplay.description
-          }
+          subtitle={betrayalSubtitle}
           tone="teal"
           valueColor="var(--primary)"
         />

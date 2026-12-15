@@ -450,7 +450,7 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
     });
     expect(onOpenFeedback).toHaveBeenCalledWith(completed);
 
-    // Renderizar FeedbackScreen
+    // Renderizar FeedbackScreen (entra por el resumen)
     act(() => {
       root.render(
         <FeedbackScreen
@@ -461,6 +461,15 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
       );
     });
     expect(container.textContent).toContain('RESULTADOS');
+    expect(container.textContent).toContain('Nivel de cooperación');
+    expect(container.textContent).toContain('Respuesta ante una traición');
+    expect(container.textContent).toContain('Ver resultados completos');
+    expect(container.textContent).not.toContain('Puntaje individual');
+
+    // Pasar a la vista completa
+    act(() => {
+      clickButtonByText(container, 'Ver resultados completos');
+    });
     expect(container.textContent).toContain('Puntaje individual');
     expect(container.textContent).toContain('Puntaje grupal');
     expect(container.textContent).toContain('Estilos identificados: 5 de 6');
@@ -470,6 +479,13 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
       clickButtonByText(container, 'Ver detalle por ronda');
     });
     expect(container.textContent).toContain('R1:');
+
+    // Volver al resumen
+    act(() => {
+      clickButtonByText(container, 'Volver');
+    });
+    expect(container.textContent).toContain('Ver resultados completos');
+    expect(container.textContent).not.toContain('Puntaje individual');
   });
 
   it('muestra conteo de partidas en USER_SELECT, Anterior deshabilitado en GUIDE paso 1 y tarjeta alert en FEEDBACK con cooperación baja', () => {
@@ -537,6 +553,11 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
           onPlayAgain={vi.fn()}
         />,
       );
+    });
+    expect(container.querySelector('.feedback-card--summary-alert')).not.toBeNull();
+    expect(container.querySelector('.feedback-card--summary-teal')).not.toBeNull();
+    act(() => {
+      clickButtonByText(container, 'Ver resultados completos');
     });
     expect(container.querySelector('.feedback-card--alert')).not.toBeNull();
   });
