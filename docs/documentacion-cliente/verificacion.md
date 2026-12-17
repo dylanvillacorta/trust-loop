@@ -28,6 +28,6 @@ xelatex -interaction=nonstopmode -file-line-error -output-directory=build main.t
 | :--- | :--- | :--- | :--- |
 | Memoria Descriptiva | `Memoria_Descriptiva` (`trust-loop`) | 30 | Código de salida `0`; 0 errores, 0 citas ni referencias indefinidas, 0 figuras faltantes, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), índice con nombres fijos, 28 figuras, 5 listados, tabla de derechos de autor, conclusiones y bibliografía. |
 | Manual de Usuario | `Manual_de_Usuario` (`trust-loop`) | 23 | Código de salida `0`; 0 errores, 0 citas ni referencias indefinidas, 0 figuras faltantes, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), índice con nombres fijos y 28 figuras. |
-| Código Fuente | `Code` (`trust-loop`) | 101 | Código de salida `0`; 0 errores, 0 referencias indefinidas, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), índice con orden y nombres homogéneos y listados actualizados a `v0.2.0`. |
+| Código Fuente | `Code` (`trust-loop`) | 101 | Código de salida `0`; 0 errores, 0 referencias indefinidas, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), índice con orden y nombres homogéneos y 48 listados de `electron/` y `src/` actualizados a `v0.2.0`. |
 
 Nota: se usó `xelatex` + `biber` (en Memoria) + `xelatex` x2 por documento desde su propia carpeta con `-output-directory=build`. Los tres PDF compilados para `v0.2.0` se copiaron a `salida-entrega/` (`Memoria_Descriptiva_TrustLoop.pdf`, `Manual_de_Usuario_TrustLoop.pdf` y `Code_TrustLoop.pdf`).
