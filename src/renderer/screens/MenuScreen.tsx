@@ -127,10 +127,6 @@ export function MenuScreen({
         </nav>
       </main>
 
-      <footer className="menu-disclaimer">
-        TrustLoop es una herramienta de práctica y reflexión; no mide la personalidad.
-      </footer>
-
       <ConfirmDialog
         open={confirmNewOpen}
         title="Empezar una partida nueva"
