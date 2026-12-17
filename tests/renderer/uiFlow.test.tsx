@@ -194,6 +194,7 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
       clickButtonByText(container, 'Crear perfil');
     });
     expect(container.textContent).toContain('Cambiar usuario · Ana López');
+    expect(container.textContent).not.toContain('no mide la personalidad');
 
     // Jugar por primera vez -> GUIDE (3 pasos)
     await act(async () => {
@@ -221,6 +222,7 @@ describe('Interfaz base TrustLoop (jsdom)', () => {
       clickButtonByText(container, 'Volver al menú');
     });
     expect(container.textContent).toContain('Cambiar usuario · Ana López');
+    expect(container.textContent).not.toContain('no mide la personalidad');
     expect(container.textContent).not.toContain('Continuar');
 
     // Jugar ahora va directo a PRE porque ya vio la guía
