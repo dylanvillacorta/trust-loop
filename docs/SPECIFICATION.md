@@ -121,12 +121,12 @@ SPLASH ──(~2.5 s)──▶ USER_SELECT ──(seleccionar / crear)──▶ 
                                                               │
        ┌──────────────────┬───────────────────┬───────────────┤
        ▼                  ▼                   ▼               ▼
-   [Continuar]         [Jugar]           [Ver avance]     [Ajustes]
+   [Continuar]         [Jugar]           [Ver avance]     [Configuración]
    (si hay en curso)      │                   │               │
        │                  ▼                   ▼               ▼
        │      (diálogo si hay partida     RECORDS         SETTINGS
        │       en curso) GUIDE (1.ª vez)                      │
-       │                  │                                   │ (Ver guía → GUIDE → SETTINGS)
+       │                  │                                   │ (Ver instrucciones → GUIDE → SETTINGS)
        │                  ▼
        │                 PRE (autorreporte inicial)
        │                  │
@@ -143,14 +143,14 @@ SPLASH ──(~2.5 s)──▶ USER_SELECT ──(seleccionar / crear)──▶ 
 | :--- | :--- |
 | `SPLASH` | Logotipo centrado de `TrustLoop` con fundido breve (respeta `reduceMotion` y `prefers-reduced-motion`). Sin botones; avanza automáticamente a `USER_SELECT` tras ~2.5 s. En paralelo precarga por IPC usuarios, perfil activo, ajustes e historial; ante cualquier fallo usa valores por defecto sin bloquear el arranque. |
 | `USER_SELECT` | Lista perfiles locales aislados (nombre y última actividad) con botón `Continuar` y botón eliminar por perfil (ícono de papelera con `aria-label`). Panel «Ingresar o crear perfil» (máx. 32 caracteres; botón deshabilitado si está vacío o inválido) con botón `Crear perfil` en el pie. Seleccionar con clic, `Enter` o `Espacio` lleva a `MENU`. Eliminar abre diálogo modal (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`, foco atrapado, cierre con `Escape`); si se elimina el perfil activo, ajustes e historial vuelven a valores por defecto. |
-| `MENU` | Botón superior izquierdo `Cambiar usuario` con el nombre del perfil activo (lleva a `USER_SELECT`). Marca `TrustLoop` centrada y **una fila centrada de botones circulares** con ícono y nombre corto: `Continuar` (solo si existe partida `in_progress`; primero y destacado, con línea secundaria «Compañero N de 6 · Ronda M»), `Jugar`, `Ver avance` y `Ajustes`. `Jugar` con una partida `in_progress` abre el diálogo modal *Empezar una partida nueva* (`Descartar y empezar`) que llama a `discardMatch()`. Incluye el aviso de alcance no clínico al pie. |
-| `GUIDE` | Guía de 3 pasos (`Paso N de 3`) con `Anterior`, `Siguiente` / `Empezar`, `Omitir` y `BackButton`: (1) cooperar o protegerse y la tabla de puntos, (2) cada compañero tiene un estilo que se descubre observando; dos bloques, el segundo con menos rondas y estilos más difíciles, (3) antes y después de jugar se responde cómo te sientes; durante la partida solo se ve el resultado de cada ronda y la retroalimentación llega al final. Al finalizar u omitir por primera vez marca `hasSeenGuide = true` y avanza a `PRE`; si se abrió desde `SETTINGS`, regresa a `SETTINGS`. |
-| `SETTINGS` | Ajustes por perfil aplicados y guardados al instante (sin botón guardar): **Alto contraste**, **Tamaño de texto** (`normal` / `large`), **Reducir movimiento**, **Sonido** (interruptor) y **Volumen** (deslizador `0..1` con `aria-label`, deshabilitado cuando el sonido está apagado), **Ver guía de nuevo** (abre `GUIDE`) y **Vista previa en vivo** (§7, mostrando la fase `decide`). Botón `Volver al menú`. No hay ajustes propios de TrustLoop. |
+| `MENU` | Botón superior izquierdo `Cambiar usuario` con el nombre del perfil activo (lleva a `USER_SELECT`). Marca `TrustLoop` centrada y **una fila centrada de botones circulares** con ícono y nombre corto: `Continuar` (solo si existe partida `in_progress`; primero y destacado, con línea secundaria «Compañero N de 6 · Ronda M»), `Jugar`, `Ver avance` y `Configuración`. `Jugar` con una partida `in_progress` abre el diálogo modal *Empezar una partida nueva* (`Descartar y empezar`) que llama a `discardMatch()`. Incluye el aviso de alcance no clínico al pie. |
+| `GUIDE` | Instrucciones de 3 pasos (`Paso N de 3`) con `Anterior`, `Siguiente` / `Empezar`, `Omitir` y `BackButton`: (1) cooperar o protegerse y la tabla de puntos, (2) cada compañero tiene un estilo que se descubre observando; dos bloques, el segundo con menos rondas y estilos más difíciles, (3) antes y después de jugar se responde cómo te sientes; durante la partida solo se ve el resultado de cada ronda y la retroalimentación llega al final. Al finalizar u omitir por primera vez marca `hasSeenGuide = true` y avanza a `PRE`; si se abrió desde `SETTINGS`, regresa a `SETTINGS`. |
+| `SETTINGS` | Ajustes por perfil aplicados y guardados al instante (sin botón guardar): **Alto contraste**, **Tamaño de texto** (`normal` / `large`), **Reducir movimiento**, **Sonido** (interruptor) y **Volumen** (deslizador `0..1` con `aria-label`, deshabilitado cuando el sonido está apagado), **Ver instrucciones** (abre `GUIDE`) y **Vista previa en vivo** (§7, mostrando la fase `decide`). Botón `Volver al menú`. No hay ajustes propios de TrustLoop. |
 | `RECORDS` | Historial del perfil activo: **Resumen de partidas** con 4 tarjetas (`Partidas`, `Promedio cooperación`, `Ánimo` y `Estrés` de la última partida) y tabla **Historial de partidas** con fecha, estado (`COMPLETADA` / `EN CURSO`), puntaje individual, puntaje grupal, nivel de cooperación, respuesta ante una traición, estilos identificados y variación de ánimo y estrés inicial → final (`—` en lo que aún no se jugó o no aplica). Seleccionar una fila (clic, `Enter` o `Espacio`) muestra el detalle por compañero (bloque, estilo real, estilo supuesto, cooperación, puntos de cada uno) y por ronda, con botón `Ver retroalimentación` para partidas completadas. Una partida `in_progress` muestra solo lo jugado y no revela estilos. Sin exportación de archivos. |
 | `PRE` | Autorreporte inicial: dos escalas obligatorias de 1 a 5, `Estado de ánimo` y `Nivel de estrés o frustración`, con pie «Se guarda en esta PC, por perfil». `Empezar partida` (`Enter`) se habilita al responder ambas y crea la partida (primer checkpoint); `Anterior` / `Volver al menú` regresa sin crear partida. |
 | `GAME` | Partida en dos bloques (§5.1). Cabecera fija con `BLOQUE N · COMPAÑERO N DE 6 · NOMBRE`, `Ronda M de R` con puntos de progreso y `Pausar y salir al menú`. Panel lateral con el historial de decisiones del encuentro actual y la tabla de puntos. Fases: `intro` (presenta al compañero N de 6 con su ilustración, el bloque y las rondas; al empezar el Bloque 2 avisa que hay menos rondas y estilos más difíciles; botón `Empezar a jugar`, `Enter`/`Espacio`, sin `Anterior`), `decide` (dos botones grandes `Cooperar` [`C`] y `Protegerme` [`P`]; sin límite de tiempo), `result` (revela ambas decisiones y los puntos de esa ronda; `Siguiente ronda`, `Enter`/`Espacio`) y `guess` (tras la última ronda: «¿Cómo crees que juega <nombre>?» con los 6 estilos + `No estoy seguro`; botón `Siguiente compañero` o `Terminar partida` en el sexto encuentro, habilitado solo tras elegir). No muestra acumulados, estilos ni valoraciones. |
 | `POST` | Autorreporte final al cerrar el sexto encuentro: las mismas dos escalas y pie «Se guarda en esta PC, por perfil». `Ver retroalimentación` (`Enter`) se habilita al responder ambas y marca la partida como `completed`. |
-| `FEEDBACK` | Retroalimentación de la partida completada con título «Así fue tu partida»: cinco tarjetas (`Puntaje individual`, `Puntaje grupal`, `Nivel de cooperación`, `Confianza con quien coopera`, `Respuesta ante una traición`), estilos identificados, variación de ánimo y estrés, mensajes formativos del catálogo (§5.6), tabla por compañero (bloque, estilo revelado, estilo supuesto, tu cooperación, tus puntos, sus puntos) y detalle por ronda desplegable. Botones `Volver al menú` y `Jugar otra partida`. También se abre desde `RECORDS` para una partida completada. |
+| `FEEDBACK` | Resultados de la partida completada con título «RESULTADOS», organizados en dos vistas internas: **resumen** (vista inicial al entrar desde `POST` o `RECORDS`, con 2 tarjetas —`Nivel de cooperación` y `Respuesta ante una traición`—, el mensaje de cooperación de §5.6, `Volver al menú`, `Jugar otra partida` y el botón primario `Ver resultados completos` [`Enter`]) y **completa** (5 tarjetas —`Puntaje individual`, `Puntaje grupal`, `Nivel de cooperación`, `Confianza con quien coopera`, `Respuesta ante una traición`—, estilos identificados, variación de ánimo y estrés, los 4 mensajes formativos, tabla por compañero, detalle por ronda desplegable, `Volver` al resumen, `Volver al menú` y `Jugar otra partida`). |
 
 ---
 
@@ -224,7 +224,7 @@ Todas se calculan en `src/logic/` a partir de las rondas guardadas; nunca se edi
 ### 5.6 Retroalimentación
 
 - **Durante la partida (fase `result`):** solo el resultado de la ronda, con texto que describe y no valora. Por ejemplo: «Cooperaste y Alba se protegió. Tú sumas 0 y Alba suma 5 en esta ronda». Cuatro casos: ambos cooperan, tú cooperas y el otro se protege, tú te proteges y el otro coopera, ambos se protegen. Cada caso se distingue por texto y forma, nunca solo por color. No se muestran totales ni puntaje grupal acumulado (a diferencia del prototipo).
-- **Al final de la partida (`FEEDBACK`):** resumen en lenguaje sencillo, pensado para la reflexión y no como calificación *(elemento común)*: las métricas, la tabla por compañero, la variación del autorreporte y **cuatro mensajes formativos** elegidos por reglas deterministas desde `src/shared/feedbackTexts.ts` (sin IA ni texto generado) **(S)**:
+- **Al final de la partida (`FEEDBACK`):** se entra por una vista **resumen** (2 tarjetas grandes —`Nivel de cooperación` y `Respuesta ante una traición`— y el mensaje de cooperación) con acceso mediante `Ver resultados completos` (`Enter`) a la vista **completa**: resumen en lenguaje sencillo, pensado para la reflexión y no como calificación *(elemento común)*, con las 5 métricas, la tabla por compañero, la variación del autorreporte y **cuatro mensajes formativos** elegidos por reglas deterministas desde `src/shared/feedbackTexts.ts` (sin IA ni texto generado) **(S)**:
   1. **Cooperación** según el nivel global: alto (≥ 67 %), medio (34–66 %) o bajo (≤ 33 %). Describe la consecuencia y propone una observación.
   2. **Confianza con quien coopera**: si fue alta (≥ 67 %), reconoce que sostuvo la cooperación donde sumaba para ambos; si no, invita a mirar cuántos puntos grupales se dejaron de ganar con esos compañeros.
   3. **Respuesta ante una traición**: mayoría de cooperación, mayoría de protección, empate o sin traiciones con respuesta.
@@ -245,7 +245,7 @@ Todas se calculan en `src/logic/` a partir de las rondas guardadas; nunca se edi
 
 ---
 
-## 7. Ajustes
+## 7. Configuración
 
 Todos los ajustes se aplican al instante en toda la aplicación y se persisten automáticamente en el perfil activo (sin botón guardar):
 
@@ -255,9 +255,9 @@ Todos los ajustes se aplican al instante en toda la aplicación y se persisten a
 | **Tamaño de texto** | `'normal' \| 'large'` | Escala la tipografía de toda la interfaz. |
 | **Reducir movimiento** | `boolean` (`reduceMotion`) | Suprime o simplifica el fundido de `SPLASH`, la aparición del resultado de la ronda y las transiciones entre compañeros. Respeta además `prefers-reduced-motion` del sistema. |
 | **Sonido y volumen** | `audioEnabled: boolean`, `audioVolume: number` (`0..1`) | Silencia o activa los efectos sonoros y gradúa el volumen; el deslizador se deshabilita cuando el sonido está apagado. |
-| **Ver guía de nuevo** | Acción | Abre `GUIDE` y regresa a `SETTINGS` al completar, omitir o pulsar volver. |
+| **Ver instrucciones** | Acción | Abre `GUIDE` y regresa a `SETTINGS` al completar, omitir o pulsar volver. |
 
-- **Vista previa en Ajustes:** tarjeta en vivo con una vista reducida de la fase `decide` (compañero de ejemplo, los dos botones de decisión y una fila de la tabla de puntos) que refleja de inmediato los cambios de alto contraste y tamaño de texto.
+- **Vista previa en Configuración:** tarjeta en vivo con una vista reducida de la fase `decide` (compañero de ejemplo, los dos botones de decisión y una fila de la tabla de puntos) que refleja de inmediato los cambios de alto contraste y tamaño de texto.
 - **Sin ajustes propios de TrustLoop:** la dificultad, el número de rondas y los estilos son fijos para que todas las partidas sean comparables.
 
 ---
@@ -468,7 +468,7 @@ El comando `pnpm docs:screenshots` (implementado en `scripts/capture-screenshots
 
 1. Verifica que exista la compilación en `dist-electron/`.
 2. Crea un directorio temporal en `os.tmpdir()` y redirige `appData` / `userData` de Electron hacia él (nunca toca `%LOCALAPPDATA%/TrustLoop` real).
-3. Lanza la aplicación compilada con una semilla fija, recorre las pantallas y estados relevantes (alto contraste, texto grande, `PRE`, las cuatro fases de `GAME` en ambos bloques, los cuatro casos de resultado, `POST`, `FEEDBACK`, historial y diálogos) y guarda los PNG en `docs/capturas/`.
+3. Lanza la aplicación compilada con una semilla fija, recorre las pantallas y estados relevantes (alto contraste, texto grande, `PRE`, las cuatro fases de `GAME` en ambos bloques, los cuatro casos de resultado, `POST`, `FEEDBACK` en sus vistas de resumen normal `24-feedback-resumen.png`, completa `25-feedback-partida-completa.png` y resumen con cooperación baja `26-feedback-resumen-cooperacion-baja.png`, historial `27-records-lista.png` / `28-records-detalle.png` y diálogos) y guarda los PNG en `docs/capturas/`.
 4. Limpia el directorio temporal al finalizar.
 
 ---
@@ -482,7 +482,7 @@ El comando `pnpm docs:screenshots` (implementado en `scripts/capture-screenshots
 5. Autorreporte inicial y final obligatorios (ánimo y estrés o frustración, 1–5); la variación se muestra en `FEEDBACK` y en `RECORDS`.
 6. Una partida tiene Bloque 1 (3 compañeros × 6 rondas) y Bloque 2 (3 compañeros × 5 rondas); cada compañero sigue exactamente la regla de su estilo y los puntos coinciden con la matriz de §5.2 en todas las combinaciones.
 7. Durante la partida solo se muestra el resultado de la ronda y el historial de decisiones del encuentro actual: ni acumulados, ni estilos, ni valoraciones. El estilo real se revela solo en `FEEDBACK`.
-8. `FEEDBACK` muestra puntaje individual, puntaje grupal (con su máximo), nivel de cooperación, confianza con quien coopera, respuesta ante una traición (o `—` sin traiciones con respuesta), estilos identificados, variación del autorreporte y los cuatro mensajes formativos; ningún texto califica al estudiante.
+8. `FEEDBACK` entra por la vista de resumen (2 tarjetas: nivel de cooperación y respuesta ante una traición —o `—` sin traiciones con respuesta—, más el mensaje de cooperación) y `Ver resultados completos` (`Enter`) abre la vista completa con puntaje individual, puntaje grupal (con su máximo), nivel de cooperación, confianza con quien coopera, respuesta ante una traición, estilos identificados, variación del autorreporte y los cuatro mensajes formativos; ningún texto califica al estudiante.
 9. Checkpoint y reanudación: cerrar la aplicación en cualquier fase y volver a abrirla ofrece `Continuar` en `MENU` y retoma en el punto de `getResumeState`, con las mismas decisiones del compañero `random`.
 10. Empezar una partida nueva existiendo una `in_progress` exige confirmación en diálogo modal e invoca `discardMatch()`.
 11. Suite de tests en Vitest cubriendo lógica pura (matriz, cada estilo, `createMatch` determinista y con el Bloque 1 primero, métricas incluidas traiciones en la última ronda, mensajes, reanudación incluida `POST`, validación de perfiles), aislamiento entre perfiles y escritura atómica con lock por archivo.
@@ -531,7 +531,7 @@ Decisiones tomadas sin consulta, elegidas por ser las más conservadoras y coher
 21. **Botón `Anterior` en `intro` y `PRE`:** la captura `14.png` muestra `Anterior` en la intro del compañero y `13.png` en `PRE`; en `intro` no se ofrece `Anterior` (no se puede deshacer una partida), y en `PRE` `Anterior` equivale a `Volver al menú` sin crear partida.
 22. **Rótulo de avance en `guess`:** la captura `21.png` rotula `Siguiente ronda` en la fase `guess`; se usa `Siguiente compañero`, y `Terminar partida` en el sexto encuentro, habilitado solo tras elegir una opción.
 23. **Diálogo de partida nueva:** la captura `12.png` muestra el diálogo sobre la guía; el diálogo sigue apareciendo al pulsar `Jugar` en `MENU` cuando hay una partida en curso, con el texto del diseño (*Empezar una partida nueva* / `Descartar y empezar`).
-24. **Variante de `FEEDBACK` (`26.png`):** es la misma pantalla `FEEDBACK` en el caso de cooperación baja y sin traiciones con respuesta, no una pantalla distinta.
+24. **Vista de resumen previa en `FEEDBACK` (`26.png`):** `26.png` es la vista de resumen previa (2 tarjetas y el mensaje de cooperación, con tarjeta salmón/borde rojo cuando la cooperación es baja y cian/teal en respuesta ante traición) que se muestra al entrar a `FEEDBACK` desde `POST` o `RECORDS`; el botón `Ver resultados completos` abre la vista completa (`25.png`), donde `Volver` regresa al resumen y `Volver al menú` se ubica en el pie izquierdo.
 25. **Ícono de eliminar perfil:** no viene en la exportación de Figma; se usa un ícono de papelera de trazo simple en el color de texto, con `aria-label`.
 26. **Ícono de la aplicación:** no existe en Figma; se compone a partir del símbolo infinito oficial (`src/renderer/assets/logo/infinity.svg`) sobre el fondo de la app en el ítem de empaquetado.
 27. **Tipografía `Anton`:** el diseño de Figma usa `Anton` en las cifras grandes de `Ver avance`; se sustituye por `Inter` ExtraBold para mantener solo las dos familias tipográficas aprobadas (`Nunito Sans` e `Inter`).

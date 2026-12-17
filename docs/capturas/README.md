@@ -29,7 +29,8 @@ Generadas automáticamente a `1920×1080` mediante `pnpm build && pnpm docs:scre
 | `21-game-intro-bloque-2.png` | `GAME` `intro` de Bloque 2 | [`15.png`](../diseno/15.png) |
 | `22-game-result-ambos-protegieron.png` | `GAME` `result`: ambos se protegieron (Bloque 2, 5 rondas) | [`20.png`](../diseno/20.png) |
 | `23-post.png` | `POST` (autorreporte final Likert 1–5) | [`23.png`](../diseno/23.png) |
-| `24-feedback-partida-completa.png` | `FEEDBACK` de una partida completa | [`25.png`](../diseno/25.png) |
-| `25-feedback-cooperacion-baja.png` | `FEEDBACK` con cooperación baja y sin traiciones con respuesta | [`26.png`](../diseno/26.png) |
-| `26-records-lista.png` | `RECORDS` lista y resumen de partidas | [`07.png`](../diseno/07.png) |
-| `27-records-detalle.png` | `RECORDS` detalle por compañero | [`08.png`](../diseno/08.png) |
+| `24-feedback-resumen.png` | `FEEDBACK` vista de resumen previa (caso normal, 2 tarjetas y 1 mensaje) | [`26.png`](../diseno/26.png) (caso normal) |
+| `25-feedback-partida-completa.png` | `FEEDBACK` vista completa de una partida (5 tarjetas, 4 mensajes, tabla) | [`25.png`](../diseno/25.png) |
+| `26-feedback-resumen-cooperacion-baja.png` | `FEEDBACK` vista de resumen con cooperación baja y sin traiciones con respuesta | [`26.png`](../diseno/26.png) |
+| `27-records-lista.png` | `RECORDS` lista y resumen de partidas | [`07.png`](../diseno/07.png) |
+| `28-records-detalle.png` | `RECORDS` detalle por compañero | [`08.png`](../diseno/08.png) |

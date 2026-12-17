@@ -62,7 +62,7 @@ export function GuideScreen({
 
   return (
     <ScreenLayout
-      title="GUÍA RÁPIDA"
+      title="INSTRUCCIONES"
       headerLeft={<BackButton onClick={onBack} />}
       headerRight={`Paso ${step} de 3`}
       footerLeft={

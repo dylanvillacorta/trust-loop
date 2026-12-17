@@ -535,7 +535,7 @@ textarea {
 }
 
 /* ==========================================================================
-   Interruptor y Deslizador (Ajustes)
+   Interruptor y Deslizador (Configuración)
    ========================================================================== */
 
 .toggle-switch {
@@ -1165,6 +1165,19 @@ textarea {
    FEEDBACK (25, 26)
    ========================================================================== */
 
+.feedback-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.feedback-screen .screen-header :focus-visible,
+.feedback-screen .screen-footer :focus-visible {
+  outline: calc(3 * var(--u)) solid var(--text-inverse);
+  outline-offset: calc(2 * var(--u));
+}
+
 .screen-body--feedback {
   padding: calc(14 * var(--u)) calc(36 * var(--u));
 }
@@ -1215,6 +1228,108 @@ textarea {
 .feedback-card--alert .feedback-card-value,
 .feedback-card--alert .feedback-card-sub {
   color: var(--text-inverse);
+}
+
+.feedback-card--summary-alert {
+  background-color: var(--salmon);
+  border: calc(2 * var(--u)) solid var(--danger-strong);
+}
+
+.feedback-card--summary-alert .feedback-card-title,
+.feedback-card--summary-alert .feedback-card-sub {
+  color: var(--text);
+}
+
+.feedback-card--summary-alert .feedback-card-value {
+  color: var(--text-inverse);
+}
+
+:root[data-contrast='high'] .feedback-card--summary-alert {
+  background-color: var(--card-alert-bg);
+  border-color: var(--card-alert-border);
+}
+
+:root[data-contrast='high'] .feedback-card--summary-alert .feedback-card-title,
+:root[data-contrast='high'] .feedback-card--summary-alert .feedback-card-value,
+:root[data-contrast='high'] .feedback-card--summary-alert .feedback-card-sub {
+  color: var(--text-inverse);
+}
+
+.feedback-card--summary-teal {
+  background-color: var(--menu-play);
+  border: calc(2 * var(--u)) solid var(--cooperate);
+}
+
+.feedback-card--summary-teal .feedback-card-title,
+.feedback-card--summary-teal .feedback-card-sub {
+  color: var(--text);
+}
+
+.feedback-card--summary-teal .feedback-card-value {
+  color: var(--text-inverse);
+}
+
+:root[data-contrast='high'] .feedback-card--summary-teal {
+  background-color: var(--card-teal-bg);
+  border-color: var(--cooperate);
+}
+
+:root[data-contrast='high'] .feedback-card--summary-teal .feedback-card-value {
+  color: var(--text);
+}
+
+:root[data-contrast='high'] .feedback-summary-view .feedback-card--yellow {
+  border: calc(2 * var(--u)) solid var(--border-strong);
+}
+
+.feedback-summary-view {
+  width: 100%;
+  max-width: calc(920 * var(--u));
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(22 * var(--u));
+}
+
+.feedback-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(20 * var(--u));
+}
+
+.feedback-summary-view .feedback-card {
+  padding: calc(24 * var(--u)) calc(28 * var(--u));
+  min-height: calc(235 * var(--u));
+  gap: calc(14 * var(--u));
+  overflow-wrap: break-word;
+}
+
+.feedback-summary-view .feedback-card-title {
+  font-size: calc(15 * var(--u) * var(--font-scale));
+}
+
+.feedback-summary-view .feedback-card-value {
+  font-size: calc(48 * var(--u) * var(--font-scale));
+}
+
+.feedback-summary-view .feedback-card-sub {
+  font-size: calc(16 * var(--u) * var(--font-scale));
+  line-height: 1.35;
+}
+
+.feedback-summary-message {
+  background-color: var(--surface-soft-4);
+  border: calc(1 * var(--u)) solid var(--border-subtle);
+  border-radius: calc(10 * var(--u));
+  padding: calc(18 * var(--u)) calc(24 * var(--u));
+  font-size: calc(16 * var(--u) * var(--font-scale));
+  line-height: 1.45;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.feedback-summary-message p {
+  margin: 0;
 }
 
 .feedback-card-title {

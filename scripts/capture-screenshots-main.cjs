@@ -259,7 +259,7 @@ async function run() {
   await shot('05-menu-sin-partida.png');
 
   // 6-8. SETTINGS (normal, alto contraste, texto grande)
-  await clickButtonByText('Ajustes');
+  await clickButtonByText('Configuración');
   await waitText('Se guarda al instante');
   await shot('06-settings-normal.png');
 
@@ -275,8 +275,8 @@ async function run() {
   await clickButtonByText('Normal');
   await setToggleRow('Reducir movimiento', true);
 
-  // 9-11. GUIDE (pasos 1, 2 y 3 desde Ajustes)
-  await clickButtonByText('Ver guía de nuevo');
+  // 9-11. GUIDE (pasos 1, 2 y 3 desde Configuración)
+  await clickButtonByText('Ver instrucciones');
   await waitText('Paso 1 de 3');
   await shot('09-guide-paso-1.png');
 
@@ -450,10 +450,16 @@ async function run() {
   await wait(100);
   await shot('23-post.png');
 
-  // 24. FEEDBACK de una partida completa
+  // 24. FEEDBACK resumen de una partida completa
   await clickButtonByText('Ver retroalimentación');
-  await waitText('ASÍ FUE TU PARTIDA');
-  await shot('24-feedback-partida-completa.png');
+  await waitText('RESULTADOS');
+  await waitText('Ver resultados completos');
+  await shot('24-feedback-resumen.png');
+
+  // 25. FEEDBACK vista completa de una partida completa
+  await clickButtonByText('Ver resultados completos');
+  await waitText('Puntaje individual');
+  await shot('25-feedback-partida-completa.png');
 
   // Segunda partida: siempre Protegerme -> cooperación baja (0%) sin traiciones con respuesta
   await clickButtonByText('Jugar otra partida');
@@ -500,22 +506,22 @@ async function run() {
   })()`);
   await wait(100);
   await clickButtonByText('Ver retroalimentación');
-  await waitText('ASÍ FUE TU PARTIDA');
+  await waitText('RESULTADOS');
 
-  // 25. FEEDBACK cooperación baja sin traiciones con respuesta
-  await shot('25-feedback-cooperacion-baja.png');
+  // 26. FEEDBACK resumen cooperación baja sin traiciones con respuesta
+  await shot('26-feedback-resumen-cooperacion-baja.png');
 
-  // 26. RECORDS lista
+  // 27. RECORDS lista
   await clickSelector('button.btn-back');
   await waitText('Jugar');
   await clickButtonByText('Ver avance');
   await waitText('Historial de partidas');
-  await shot('26-records-lista.png');
+  await shot('27-records-lista.png');
 
-  // 27. RECORDS detalle
+  // 28. RECORDS detalle
   await clickSelector('tr[aria-label^="Ver detalle de partida"]');
   await waitText('Detalle por compañero');
-  await shot('27-records-detalle.png');
+  await shot('28-records-detalle.png');
 
   console.log('Todas las capturas generadas correctamente en:', outDir);
   if (!win.isDestroyed()) {

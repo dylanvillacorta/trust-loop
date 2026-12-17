@@ -9,7 +9,7 @@ export interface SettingsPreviewProps {
 }
 
 /**
- * Vista previa en vivo de la fase de decisión del juego dentro de Ajustes.
+ * Vista previa en vivo de la fase de decisión del juego dentro de Configuración.
  * Refleja al instante alto contraste y tamaño de texto mediante los tokens CSS
  * de la aplicación, sin controles interactivos ni enfocables.
  */
