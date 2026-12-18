@@ -1,6 +1,6 @@
 {
   "name": "trust-loop",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "TrustLoop — Aplicación educativa sobre confianza, cooperación y toma de decisiones",
   "type": "module",
   "main": "dist-electron/electron/main.js",
