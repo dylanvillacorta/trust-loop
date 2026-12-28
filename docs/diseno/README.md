@@ -49,6 +49,19 @@ Referencia visual aprobada proveniente del tablero de Figma **TrustLoop** (26 pa
 - **Principal:** `Nunito Sans` (`400` Regular y `700` Bold), incluida localmente en `src/renderer/assets/fonts/` bajo licencia OFL.
 - **Complementaria:** `Inter` (`800` ExtraBold y `900` Black), incluida localmente en `src/renderer/assets/fonts/` bajo licencia OFL para los botones grandes `Cooperar` / `Protegerme` y cifras destacadas. *(Nota: el diseño de Figma usa `Anton` en las cifras grandes de `Ver avance`; en la implementación se sustituye por `Inter` ExtraBold para mantener solo las dos familias tipográficas aprobadas).*
 
+## Ícono de la aplicación
+
+Por decisión del usuario, el ícono es el isologo apilado: `Trust` arriba y `Loop` abajo, con el infinito como las dos `o`,
+encerrado en un cuadrado claro de esquinas redondeadas. Reemplaza al símbolo infinito solo.
+
+- **Original aprobado:** `docs/diseno/marca/icono.svg`. No se redibuja ni se recorta de una captura.
+- **Uso:** solo en `build/icon.png` y `build/icon.ico`. Todos sus tamaños (`16`, `24`, `32`, `48`, `64`, `128` y `256` en el
+  `.ico`; `512` en el `.png`) se dibujan desde ese original, con esquinas transparentes.
+- **Lo demás no cambia:** dentro de la app, en las capturas y en los documentos de cliente sigue el logotipo de una línea.
+- **Control:** `pnpm test` falla si `icono.svg`, `build/icon.png`, `build/icon.ico` o `infinity.svg` no coinciden con su
+  huella aprobada (SHA-256, sin depender del tipo de salto de línea en los SVG). Cambiarlos exige mostrar la imagen al
+  usuario, obtener su aprobación y actualizar la huella en el mismo commit.
+
 ## Recursos gráficos
 
 | Recurso | Ubicación | Descripción |
@@ -56,4 +69,5 @@ Referencia visual aprobada proveniente del tablero de Figma **TrustLoop** (26 pa
 | Ilustraciones de compañeros | `src/renderer/assets/partners/` | `alba.png`, `bruno.png`, `clara.png`, `dario.png`, `eva.png`, `fabian.png` (retratos circulares) |
 | Íconos del menú | `src/renderer/assets/icons/` | `continuar.png`, `jugar.png`, `ver-avance.png`, `ajustes.png` |
 | Logotipo | `src/renderer/assets/logo/infinity.svg` | Símbolo infinito (`#21CFB3`) que ocupa la `o` en `TrustLoop` |
+| Ícono de la aplicación | `build/icon.png`, `build/icon.ico` | Generados desde [`marca/icono.svg`](marca/icono.svg) |
 | Fuentes locales | `src/renderer/assets/fonts/` | `NunitoSans-Variable.ttf`, `Inter-Variable.ttf` y sus licencias `*-OFL.txt` |

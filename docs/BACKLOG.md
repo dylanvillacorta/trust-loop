@@ -1,7 +1,7 @@
 # Backlog — TrustLoop
 
 Un solo sprint. Cada ítem se marca `[x]` en la misma rama que lo integra a `develop`. Con todos los ítems completados se
-prepara el release sin preguntar ([`AGENTS.md`](../AGENTS.md) §3); solo su publicación espera aprobación (G1).
+prepara el release sin preguntar (reglas globales `agent-rules` §3); solo su publicación espera aprobación (G1).
 
 Fuente funcional y técnica: [`docs/SPECIFICATION.md`](SPECIFICATION.md). Ante una duda de flujo, manda el
 [wireframe](wireframe/wireframe-trustloop.html) salvo donde el diseño oficial lo cambia.
@@ -66,3 +66,11 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 - [x] **B9 · QA integral.** Recorrer los criterios de aceptación de la sección 14 sobre la app empaquetada en los tres
   escenarios de datos, compararla con `docs/diseno/` y corregir.
   *Acepta:* todos los criterios de la sección 14 cumplidos con evidencia.
+
+---
+
+## Marca
+
+- [x] **C1 · Ícono apilado.** Frontera: `build/`, `scripts/build-icon.cjs`, `tests/` y su mención en este backlog.
+  *Acepta:* se cumple la sección Ícono de la aplicación de [`docs/diseno/README.md`](diseno/README.md#ícono-de-la-aplicación);
+  el ejecutable empaquetado lleva el ícono nuevo y las pantallas de la app no cambian.

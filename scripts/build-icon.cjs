@@ -4,41 +4,45 @@ const { app, BrowserWindow } = require('electron');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const BUILD_DIR = path.join(ROOT_DIR, 'build');
-const INFINITY_SVG_PATH = path.join(ROOT_DIR, 'src', 'renderer', 'assets', 'logo', 'infinity.svg');
-const ICO_SIZES = [16, 32, 48, 64, 128, 256];
+const ICON_SVG_PATH = path.join(ROOT_DIR, 'docs', 'diseno', 'marca', 'icono.svg');
+const PNG_SIZE = 512;
+const ICO_SIZES = [16, 24, 32, 48, 64, 128, 256];
 
-function extractInfinityInnerSvg(svgContent) {
-  const match = svgContent.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
-  if (!match) {
-    throw new Error('No se pudo extraer el contenido de infinity.svg');
-  }
-  return match[1];
-}
-
-function buildIconHtml(infinityInnerSvg) {
-  // Vista 512x512: cuadrado redondeado #F4F7FF + simbolo infinito #21CFB3 centrado (182.74 x 82.52)
-  // Escala ~1.95 -> ancho ~356px, alto ~161px, centrado en (256, 256)
-  const scale = 1.95;
-  const tx = (512 - 182.74 * scale) / 2;
-  const ty = (512 - 82.52 * scale) / 2;
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="#F4F7FF"/>
-  <g transform="translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale})">
-    ${infinityInnerSvg}
-  </g>
-</svg>`;
-
+function buildRenderHtml(svgContent) {
+  const svgDataUrl = `data:image/svg+xml;base64,${Buffer.from(svgContent, 'utf8').toString('base64')}`;
   return `<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
 <style>
-  html, body { margin: 0; padding: 0; width: 512px; height: 512px; overflow: hidden; background: transparent; }
-  svg { display: block; width: 512px; height: 512px; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
 </style>
 </head>
-<body>${svg}</body>
+<body>
+<script>
+  window.renderIconPngs = async function(sizes) {
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('No se pudo cargar icono.svg en el renderer'));
+      img.src = ${JSON.stringify(svgDataUrl)};
+    });
+    const results = {};
+    for (const size of sizes) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, size, size);
+      results[size] = canvas.toDataURL('image/png').replace(/^data:image\\/png;base64,/, '');
+    }
+    return results;
+  };
+</script>
+</body>
 </html>`;
 }
 
@@ -79,13 +83,12 @@ app.disableHardwareAcceleration();
 
 app.whenReady().then(async () => {
   try {
-    const infinityRaw = fs.readFileSync(INFINITY_SVG_PATH, 'utf8');
-    const infinityInner = extractInfinityInnerSvg(infinityRaw);
-    const html = buildIconHtml(infinityInner);
+    const svgRaw = fs.readFileSync(ICON_SVG_PATH, 'utf8');
+    const html = buildRenderHtml(svgRaw);
 
     const win = new BrowserWindow({
-      width: 512,
-      height: 512,
+      width: PNG_SIZE,
+      height: PNG_SIZE,
       useContentSize: true,
       show: false,
       transparent: true,
@@ -96,21 +99,23 @@ app.whenReady().then(async () => {
     });
 
     await win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
-    await new Promise((resolve) => setTimeout(resolve, 150));
+    const allSizes = [...ICO_SIZES, PNG_SIZE];
+    const base64BySize = await win.webContents.executeJavaScript(
+      `window.renderIconPngs(${JSON.stringify(allSizes)})`
+    );
 
-    const baseImage = await win.webContents.capturePage();
     fs.mkdirSync(BUILD_DIR, { recursive: true });
 
-    const png512 = baseImage.resize({ width: 512, height: 512, quality: 'best' }).toPNG();
+    const png512 = Buffer.from(base64BySize[PNG_SIZE], 'base64');
     fs.writeFileSync(path.join(BUILD_DIR, 'icon.png'), png512);
 
     const icoEntries = ICO_SIZES.map((size) => ({
       size,
-      png: baseImage.resize({ width: size, height: size, quality: 'best' }).toPNG(),
+      png: Buffer.from(base64BySize[size], 'base64'),
     }));
     fs.writeFileSync(path.join(BUILD_DIR, 'icon.ico'), buildIcoBuffer(icoEntries));
 
-    console.log('Generados build/icon.png (512x512) y build/icon.ico (16, 32, 48, 64, 128, 256)');
+    console.log(`Generados build/icon.png (${PNG_SIZE}x${PNG_SIZE}) y build/icon.ico (${ICO_SIZES.join(', ')})`);
     app.exit(0);
   } catch (err) {
     console.error(err);
