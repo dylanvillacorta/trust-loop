@@ -32,12 +32,15 @@ la inventa.
 | Código | `pnpm typecheck` · `pnpm test` · `pnpm build`, y la app abre sin errores en la consola de Electron. |
 | Persistencia o flujo de usuario | Además, probar con una carpeta de datos temporal (nunca `%LOCALAPPDATA%\TrustLoop` real): (1) desde cero, (2) con datos previos, (3) reingresando con el mismo perfil. |
 | Interfaz | Además, regenerar las capturas con `pnpm docs:screenshots` (perfil temporal) y revisarlas. |
+| Marca, capturas o documentos de cliente | Además, `pnpm check:brand` en verde ([Control del isologo](docs/diseno/README.md#control-del-isologo)). |
 | Solo documentación | Todo enlace relativo apunta a un archivo existente. |
 
 ## 8. Release
 
 - Versión en `package.json`. Artefactos con `pnpm dist` en `release/`: instalador por usuario (sin administrador) y
   portable, ambos compartiendo la carpeta de datos.
+- Antes de la Puerta de producción: `pnpm check:brand --release` en verde, con los submódulos de `docs/documentacion-cliente/`
+  actualizados a la versión que se publica. Su resultado se incluye en el mensaje de la puerta.
 - Notas del release en español, orientadas al usuario final.
 - En la Puerta de producción, `Artefactos:` lista las rutas de ambos `.exe` en el worktree de release, y
   `gh release create` adjunta esos dos archivos.
