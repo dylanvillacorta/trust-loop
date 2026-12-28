@@ -458,8 +458,7 @@ Scripts en `package.json`:
 | `build` | Compila renderer, main y preload |
 | `pack` | Compila y genera el paquete sin instalador (`electron-builder --dir`) |
 | `dist` | Compila y genera los instaladores NSIS y portable en `release/` |
-| `docs:screenshots` | Genera capturas programáticas en `docs/capturas/` y el logo de portada `docs/diseno/logo-portada.png` |
-| `check:brand` | Comprueba que la marca sea la aprobada en la app y en los documentos de cliente ([reglas](diseno/README.md#control-del-isologo)); con `--release`, también en la app empaquetada |
+| `docs:screenshots` | Genera capturas programáticas en `docs/capturas/` |
 
 ---
 
@@ -534,6 +533,5 @@ Decisiones tomadas sin consulta, elegidas por ser las más conservadoras y coher
 23. **Diálogo de partida nueva:** la captura `12.png` muestra el diálogo sobre la guía; el diálogo sigue apareciendo al pulsar `Jugar` en `MENU` cuando hay una partida en curso, con el texto del diseño (*Empezar una partida nueva* / `Descartar y empezar`).
 24. **Vista de resumen previa en `FEEDBACK` (`26.png`):** `26.png` es la vista de resumen previa (2 tarjetas y el mensaje de cooperación, con tarjeta salmón/borde rojo cuando la cooperación es baja y cian/teal en respuesta ante traición) que se muestra al entrar a `FEEDBACK` desde `POST` o `RECORDS`; el botón `Ver resultados completos` abre la vista completa (`25.png`), donde `Volver` regresa al resumen y `Volver al menú` se ubica en el pie izquierdo.
 25. **Ícono de eliminar perfil:** no viene en la exportación de Figma; se usa un ícono de papelera de trazo simple en el color de texto, con `aria-label`.
-26. **Ícono de la aplicación:** no existe en Figma; por decisión del usuario es el isologo apilado dentro de un cuadrado claro ([`docs/diseno/README.md`](diseno/README.md#isologo)).
+26. **Ícono de la aplicación:** no existe en Figma; por decisión del usuario es el isologo apilado dentro de un cuadrado claro ([reglas](diseno/README.md#ícono-de-la-aplicación)). El logotipo dentro de la app no cambia.
 27. **Tipografía `Anton`:** el diseño de Figma usa `Anton` en las cifras grandes de `Ver avance`; se sustituye por `Inter` ExtraBold para mantener solo las dos familias tipográficas aprobadas (`Nunito Sans` e `Inter`).
-28. **Isologo apilado:** por pedido del usuario, `Trust` va sobre `Loop` y forma una sola pieza con el infinito, en lugar del logotipo de una línea de Figma. En alto contraste conserva sus colores.

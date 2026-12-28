@@ -69,15 +69,8 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 ---
 
-## Marca → v0.3.0
+## Marca
 
-- [ ] **C1 · Isologo apilado e ícono.** Frontera: `src/renderer/assets/logo/`, `BrandLogo.tsx`, sus estilos y tokens,
-  `scripts/`, `build/`, `package.json` (solo el script `check:brand`), `tests/`, `docs/capturas/` y
-  `docs/diseno/logo-portada.png`.
-  *Acepta:* se cumplen las secciones Isologo y Control del isologo de [`docs/diseno/README.md`](diseno/README.md#isologo);
-  las pruebas demuestran que un logo distinto del aprobado, con otro nombre o copiado a la vez en todos los documentos
-  hace fallar el control.
-- [ ] **C2 · Documentos de cliente al día (v0.3.0).** Frontera: `docs/documentacion-cliente/` (submódulos, rama `trust-loop`).
-  Se hace en la rama del release.
-  *Acepta:* los tres documentos llevan el logo de portada, las figuras, el código y la versión `0.3.0`; compilan sin
-  errores, la portada se revisó en el PDF, `verificacion.md` está actualizado y `pnpm check:brand --release` termina en verde.
+- [ ] **C1 · Ícono apilado.** Frontera: `build/`, `scripts/build-icon.cjs`, `tests/` y su mención en este backlog.
+  *Acepta:* se cumple la sección Ícono de la aplicación de [`docs/diseno/README.md`](diseno/README.md#ícono-de-la-aplicación);
+  el ejecutable empaquetado lleva el ícono nuevo y las pantallas de la app no cambian.
