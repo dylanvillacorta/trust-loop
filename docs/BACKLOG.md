@@ -71,6 +71,6 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 ## Marca
 
-- [ ] **C1 · Ícono apilado.** Frontera: `build/`, `scripts/build-icon.cjs`, `tests/` y su mención en este backlog.
+- [x] **C1 · Ícono apilado.** Frontera: `build/`, `scripts/build-icon.cjs`, `tests/` y su mención en este backlog.
   *Acepta:* se cumple la sección Ícono de la aplicación de [`docs/diseno/README.md`](diseno/README.md#ícono-de-la-aplicación);
   el ejecutable empaquetado lleva el ícono nuevo y las pantallas de la app no cambian.

@@ -73,7 +73,7 @@ describe('Empaquetado (B8)', () => {
     expect(files).toMatch(/^\s+-\s*"!docs\/\*\*"$/m);
   });
 
-  it('incluye build/icon.png (512x512) y build/icon.ico multi-tamaño (16, 32, 48, 64, 128, 256)', () => {
+  it('incluye build/icon.png (512x512) y build/icon.ico multi-tamaño (16, 24, 32, 48, 64, 128, 256)', () => {
     const pngPath = path.join(ROOT_DIR, 'build', 'icon.png');
     const icoPath = path.join(ROOT_DIR, 'build', 'icon.ico');
 
@@ -85,22 +85,29 @@ describe('Empaquetado (B8)', () => {
     expect(pngBuf.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))).toBe(true);
     const pngWidth = pngBuf.readUInt32BE(16);
     const pngHeight = pngBuf.readUInt32BE(20);
-    expect([256, 512]).toContain(pngWidth);
-    expect(pngHeight).toBe(pngWidth);
+    expect(pngWidth).toBe(512);
+    expect(pngHeight).toBe(512);
 
     const icoBuf = fs.readFileSync(icoPath);
     expect(icoBuf.readUInt16LE(0)).toBe(0);
     expect(icoBuf.readUInt16LE(2)).toBe(1);
     const count = icoBuf.readUInt16LE(4);
-    expect(count).toBe(6);
+    expect(count).toBe(7);
 
     const sizes: number[] = [];
     for (let i = 0; i < count; i++) {
       const entryOffset = 6 + i * 16;
       const w = icoBuf.readUInt8(entryOffset);
-      sizes.push(w === 0 ? 256 : w);
+      const declaredSize = w === 0 ? 256 : w;
+      const dataLength = icoBuf.readUInt32LE(entryOffset + 8);
+      const dataOffset = icoBuf.readUInt32LE(entryOffset + 12);
+      const entryPng = icoBuf.subarray(dataOffset, dataOffset + dataLength);
+      expect(entryPng.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))).toBe(true);
+      expect(entryPng.readUInt32BE(16)).toBe(declaredSize);
+      expect(entryPng.readUInt32BE(20)).toBe(declaredSize);
+      sizes.push(declaredSize);
     }
-    expect(sizes.sort((a, b) => a - b)).toEqual([16, 32, 48, 64, 128, 256]);
+    expect(sizes.sort((a, b) => a - b)).toEqual([16, 24, 32, 48, 64, 128, 256]);
   });
 
   it('ignora release/ en .gitignore y define el entrypoint correcto en package.json', () => {
